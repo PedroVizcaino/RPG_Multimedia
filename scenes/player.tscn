@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://1ydpcj02i4tj"]
+
+[ext_resource type="Script" uid="uid://jnss6e8vtvf7" path="res://scripts/player.gd" id="1_g2els"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_13weq"]
+size = Vector2(48, 48)
+
+[node name="Player" type="CharacterBody2D" unique_id=1367924982]
+script = ExtResource("1_g2els")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1551953557]
+position = Vector2(0, -24)
+scale = Vector2(3, 3)
+texture_filter = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2114220182]
+shape = SubResource("RectangleShape2D_13weq")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1890456123]
+limit_smoothed = true
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0

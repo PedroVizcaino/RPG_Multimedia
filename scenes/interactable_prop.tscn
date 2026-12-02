@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interactable_prop.gd" id="1_prop"]
+[ext_resource type="Texture2D" path="res://assets/Interiors_free/48x48/Interiors_free_48x48.png" id="2_chests"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(64, 44)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_zone"]
+radius = 70.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_chest"]
+atlas = ExtResource("2_chests")
+region = Rect2(528, 504, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bed"]
+atlas = ExtResource("2_chests")
+region = Rect2(480, 864, 48, 96)
+
+[node name="InteractableProp" type="StaticBody2D"]
+script = ExtResource("1_prop")
+
+[node name="Visual" type="ColorRect" parent="."]
+offset_left = -32.0
+offset_top = -22.0
+offset_right = 32.0
+offset_bottom = 22.0
+color = Color(0.52, 0.34, 0.16, 1)
+mouse_filter = 2
+
+[node name="Accent" type="ColorRect" parent="."]
+offset_left = -32.0
+offset_top = -22.0
+offset_right = 32.0
+offset_bottom = -8.0
+color = Color(0.74, 0.55, 0.22, 1)
+mouse_filter = 2
+
+[node name="ChestSprite" type="Sprite2D" parent="."]
+visible = false
+texture_filter = 1
+texture = SubResource("AtlasTexture_chest")
+
+[node name="BedSprite" type="Sprite2D" parent="."]
+visible = false
+texture_filter = 1
+texture = SubResource("AtlasTexture_bed")
+
+[node name="NameLabel" type="Label" parent="."]
+offset_left = -80.0
+offset_top = -52.0
+offset_right = 80.0
+offset_bottom = -30.0
+horizontal_alignment = 1
+text = "Cofre"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="InteractionZone" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionZone"]
+shape = SubResource("CircleShape2D_zone")
+
+[node name="PromptLabel" type="Label" parent="."]
+visible = false
+offset_left = -110.0
+offset_top = 30.0
+offset_right = 110.0
+offset_bottom = 53.0
+horizontal_alignment = 1
+text = "[Enter] Abrir"

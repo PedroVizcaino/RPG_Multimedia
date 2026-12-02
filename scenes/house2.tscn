@@ -1,0 +1,182 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interior_scene.gd" id="1_interior"]
+[ext_resource type="Resource" path="res://resources/player_battler.tres" id="2_battler"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/dialog_ui.tscn" id="4_dialog"]
+[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="5_pause"]
+[ext_resource type="PackedScene" path="res://scenes/door_trigger.tscn" id="6_exit"]
+[ext_resource type="PackedScene" path="res://scenes/npc.tscn" id="7_npc"]
+[ext_resource type="Script" path="res://scripts/dialog_option.gd" id="8_option"]
+[ext_resource type="Texture2D" path="res://assets/Characters_free/RPGMAKERMV/Characters_MV.png" id="9_npc_sprites"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hwall"]
+size = Vector2(640, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vwall"]
+size = Vector2(32, 480)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bed"]
+size = Vector2(140, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_table"]
+size = Vector2(100, 60)
+
+[sub_resource type="Resource" id="Resource_mira_1"]
+script = ExtResource("8_option")
+option_text = "¿Qué haces aquí?"
+npc_response = "Cuido esta casa y preparo hierbas medicinales. El valle es tranquilo, aunque nunca falta un slime curioso."
+
+[sub_resource type="Resource" id="Resource_mira_2"]
+script = ExtResource("8_option")
+option_text = "¿Tienes algún consejo?"
+npc_response = "Si tu vida baja, usa una poción desde el menú de pausa. Y no te alejes demasiado del camino."
+
+[node name="House2" type="Node2D"]
+script = ExtResource("1_interior")
+player_battler_data = ExtResource("2_battler")
+zone_name = "Casa 2: Hogar de Mira"
+entry_position = Vector2(320, 380)
+scene_path = "res://scenes/house2.tscn"
+
+[node name="Backdrop" type="ColorRect" parent="."]
+offset_left = -400.0
+offset_top = -300.0
+offset_right = 1040.0
+offset_bottom = 780.0
+color = Color(0.05, 0.05, 0.07, 1)
+mouse_filter = 2
+z_index = -10
+
+[node name="Ground" type="ColorRect" parent="."]
+offset_right = 640.0
+offset_bottom = 480.0
+color = Color(0.34, 0.29, 0.24, 1)
+mouse_filter = 2
+
+[node name="FloorDetails" type="Node2D" parent="."]
+
+[node name="Rug" type="ColorRect" parent="FloorDetails"]
+offset_left = 270.0
+offset_top = 340.0
+offset_right = 370.0
+offset_bottom = 462.0
+color = Color(0.24, 0.4, 0.44, 1)
+mouse_filter = 2
+
+[node name="RugStripe" type="ColorRect" parent="FloorDetails"]
+offset_left = 310.0
+offset_top = 340.0
+offset_right = 330.0
+offset_bottom = 462.0
+color = Color(0.5, 0.66, 0.68, 1)
+mouse_filter = 2
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="TopWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(320, 16)
+
+[node name="ColorRect" type="ColorRect" parent="Walls/TopWall"]
+offset_left = -320.0
+offset_top = -16.0
+offset_right = 320.0
+offset_bottom = 16.0
+color = Color(0.18, 0.16, 0.15, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/TopWall"]
+shape = SubResource("RectangleShape2D_hwall")
+
+[node name="BottomWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(320, 464)
+
+[node name="ColorRect" type="ColorRect" parent="Walls/BottomWall"]
+offset_left = -320.0
+offset_top = -16.0
+offset_right = 320.0
+offset_bottom = 16.0
+color = Color(0.18, 0.16, 0.15, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/BottomWall"]
+shape = SubResource("RectangleShape2D_hwall")
+
+[node name="LeftWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(16, 240)
+
+[node name="ColorRect" type="ColorRect" parent="Walls/LeftWall"]
+offset_left = -16.0
+offset_top = -240.0
+offset_right = 16.0
+offset_bottom = 240.0
+color = Color(0.18, 0.16, 0.15, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/LeftWall"]
+shape = SubResource("RectangleShape2D_vwall")
+
+[node name="RightWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(624, 240)
+
+[node name="ColorRect" type="ColorRect" parent="Walls/RightWall"]
+offset_left = -16.0
+offset_top = -240.0
+offset_right = 16.0
+offset_bottom = 240.0
+color = Color(0.18, 0.16, 0.15, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/RightWall"]
+shape = SubResource("RectangleShape2D_vwall")
+
+[node name="Furniture" type="Node2D" parent="."]
+
+[node name="Table" type="StaticBody2D" parent="Furniture"]
+position = Vector2(180, 220)
+
+[node name="ColorRect" type="ColorRect" parent="Furniture/Table"]
+offset_left = -50.0
+offset_top = -30.0
+offset_right = 50.0
+offset_bottom = 30.0
+color = Color(0.44, 0.28, 0.18, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Table"]
+shape = SubResource("RectangleShape2D_table")
+
+[node name="Bed" type="StaticBody2D" parent="Furniture"]
+position = Vector2(480, 190)
+
+[node name="ColorRect" type="ColorRect" parent="Furniture/Bed"]
+offset_left = -70.0
+offset_top = -40.0
+offset_right = 70.0
+offset_bottom = 40.0
+color = Color(0.5, 0.56, 0.62, 1)
+
+[node name="Pillow" type="ColorRect" parent="Furniture/Bed"]
+offset_left = -60.0
+offset_top = -32.0
+offset_right = -16.0
+offset_bottom = 0.0
+color = Color(0.86, 0.82, 0.74, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Bed"]
+shape = SubResource("RectangleShape2D_bed")
+
+[node name="NpcMira" parent="." instance=ExtResource("7_npc")]
+position = Vector2(320, 150)
+npc_name = "Mira"
+sprite_texture = ExtResource("9_npc_sprites")
+sprite_region = Rect2(144, 0, 48, 96)
+greeting_text = "¡Bienvenido a mi hogar! ¿Necesitas descansar o quieres charlar un rato?"
+options = Array[ExtResource("8_option")]([SubResource("Resource_mira_1"), SubResource("Resource_mira_2")])
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(320, 380)
+
+[node name="ExitDoor" parent="." instance=ExtResource("6_exit")]
+position = Vector2(320, 440)
+is_exit = true
+prompt_text = "Salir"
+
+[node name="DialogUI" parent="." instance=ExtResource("4_dialog")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("5_pause")]

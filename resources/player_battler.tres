@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BattlerData" format=3 uid="uid://c2wba86eud60n"]
+
+[ext_resource type="Script" uid="uid://cndprx0bunrcd" path="res://scripts/battler_data.gd" id="1_battler"]
+[ext_resource type="Script" uid="uid://b5jpyw46aw0l2" path="res://scripts/attack_data.gd" id="2_attack"]
+[ext_resource type="Resource" path="res://resources/attack_fuego.tres" id="3_fuego"]
+[ext_resource type="Resource" path="res://resources/attack_agua.tres" id="4_agua"]
+[ext_resource type="Resource" path="res://resources/attack_planta.tres" id="5_planta"]
+[ext_resource type="Resource" path="res://resources/attack_electrico.tres" id="6_electrico"]
+[ext_resource type="Texture2D" path="res://resources/portrait_hero.tres" id="7_portrait"]
+
+[resource]
+script = ExtResource("1_battler")
+battler_name = "Héroe"
+portrait = ExtResource("7_portrait")
+attack = 16
+attacks = Array[ExtResource("2_attack")]([ExtResource("3_fuego"), ExtResource("4_agua"), ExtResource("5_planta"), ExtResource("6_electrico")])

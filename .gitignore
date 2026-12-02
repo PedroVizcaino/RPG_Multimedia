@@ -1,0 +1,13 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Temporary root-level visual smoke tests and their generated identifiers.
+/_guardian_portrait_smoke.gd
+/_guardian_portrait_smoke.tscn
+/_guardian_portrait_smoke.gd.uid
+/_guardian_visual_smoke.gd.uid
+/_inspect_guardian_sprites.gd.uid
+/_smoke_interior_visuals.gd.uid
+/_smoke_jramon_final.gd.uid
+/_validate_npc_atlas.gd.uid

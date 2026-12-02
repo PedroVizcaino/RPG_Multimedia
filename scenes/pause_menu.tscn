@@ -1,0 +1,271 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="1_pause"]
+[ext_resource type="Theme" path="res://resources/ui_theme.tres" id="2_theme"]
+
+[node name="PauseMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 30
+visible = false
+script = ExtResource("1_pause")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.0235294, 0.0313725, 0.0470588, 0.8)
+
+[node name="SafeArea" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme = ExtResource("2_theme")
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Center" type="CenterContainer" parent="SafeArea"]
+layout_mode = 2
+mouse_filter = 1
+
+[node name="MainPanel" type="PanelContainer" parent="SafeArea/Center"]
+custom_minimum_size = Vector2(960, 540)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="SafeArea/Center/MainPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 24
+
+[node name="MainLayout" type="HBoxContainer" parent="SafeArea/Center/MainPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="LeftProfile" type="PanelContainer" parent="SafeArea/Center/MainPanel/Margin/MainLayout"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 3
+
+[node name="ProfileMargin" type="MarginContainer" parent="SafeArea/Center/MainPanel/Margin/MainLayout/LeftProfile"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="ProfileVBox" type="VBoxContainer" parent="SafeArea/Center/MainPanel/Margin/MainLayout/LeftProfile/ProfileMargin"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="ProfileTitle" type="Label" parent="SafeArea/Center/MainPanel/Margin/MainLayout/LeftProfile/ProfileMargin/ProfileVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.945098, 0.752941, 0.286275, 1)
+theme_override_font_sizes/font_size = 22
+text = "PERFIL"
+horizontal_alignment = 1
+
+[node name="Portrait" type="TextureRect" parent="SafeArea/Center/MainPanel/Margin/MainLayout/LeftProfile/ProfileMargin/ProfileVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="SafeArea/Center/MainPanel/Margin/MainLayout/LeftProfile/ProfileMargin/ProfileVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Héroe"
+horizontal_alignment = 1
+
+[node name="LevelLabel" type="Label" parent="SafeArea/Center/MainPanel/Margin/MainLayout/LeftProfile/ProfileMargin/ProfileVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Nivel 1"
+horizontal_alignment = 1
+
+[node name="TypeLabel" type="Label" parent="SafeArea/Center/MainPanel/Margin/MainLayout/LeftProfile/ProfileMargin/ProfileVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Tipo: Fuego"
+horizontal_alignment = 1
+
+[node name="HpBar" type="ProgressBar" parent="SafeArea/Center/MainPanel/Margin/MainLayout/LeftProfile/ProfileMargin/ProfileVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="HpLabel" type="Label" parent="SafeArea/Center/MainPanel/Margin/MainLayout/LeftProfile/ProfileMargin/ProfileVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "HP: 100 / 100"
+horizontal_alignment = 1
+
+[node name="ExpBar" type="ProgressBar" parent="SafeArea/Center/MainPanel/Margin/MainLayout/LeftProfile/ProfileMargin/ProfileVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+max_value = 50.0
+value = 0.0
+show_percentage = false
+
+[node name="ExpLabel" type="Label" parent="SafeArea/Center/MainPanel/Margin/MainLayout/LeftProfile/ProfileMargin/ProfileVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "EXP: 0 / 50 (Faltan 50)"
+horizontal_alignment = 1
+
+[node name="StatsPanel" type="PanelContainer" parent="SafeArea/Center/MainPanel/Margin/MainLayout/LeftProfile/ProfileMargin/ProfileVBox"]
+layout_mode = 2
+
+[node name="StatsMargin" type="MarginContainer" parent="SafeArea/Center/MainPanel/Margin/MainLayout/LeftProfile/ProfileMargin/ProfileVBox/StatsPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 4
+
+[node name="StatsVBox" type="VBoxContainer" parent="SafeArea/Center/MainPanel/Margin/MainLayout/LeftProfile/ProfileMargin/ProfileVBox/StatsPanel/StatsMargin"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="StatsHpLabel" type="Label" parent="SafeArea/Center/MainPanel/Margin/MainLayout/LeftProfile/ProfileMargin/ProfileVBox/StatsPanel/StatsMargin/StatsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Vida: 100"
+
+[node name="StatsAtkLabel" type="Label" parent="SafeArea/Center/MainPanel/Margin/MainLayout/LeftProfile/ProfileMargin/ProfileVBox/StatsPanel/StatsMargin/StatsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Ataque: 16"
+
+[node name="StatsDefLabel" type="Label" parent="SafeArea/Center/MainPanel/Margin/MainLayout/LeftProfile/ProfileMargin/ProfileVBox/StatsPanel/StatsMargin/StatsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Defensa: 10"
+
+[node name="Spacer" type="Control" parent="SafeArea/Center/MainPanel/Margin/MainLayout/LeftProfile/ProfileMargin/ProfileVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="HelpLabel" type="Label" parent="SafeArea/Center/MainPanel/Margin/MainLayout/LeftProfile/ProfileMargin/ProfileVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65098, 0.701961, 0.780392, 1)
+theme_override_font_sizes/font_size = 14
+text = "Escape para volver al juego."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="RightColumn" type="VBoxContainer" parent="SafeArea/Center/MainPanel/Margin/MainLayout"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="StatusLabel" type="Label" parent="SafeArea/Center/MainPanel/Margin/MainLayout/RightColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "Escape para volver al juego."
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Body" type="HBoxContainer" parent="SafeArea/Center/MainPanel/Margin/MainLayout/RightColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="Navigation" type="VBoxContainer" parent="SafeArea/Center/MainPanel/Margin/MainLayout/RightColumn/Body"]
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="MapButton" type="Button" parent="SafeArea/Center/MainPanel/Margin/MainLayout/RightColumn/Body/Navigation"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+focus_mode = 2
+text = "Mapa"
+
+[node name="PartyButton" type="Button" parent="SafeArea/Center/MainPanel/Margin/MainLayout/RightColumn/Body/Navigation"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+focus_mode = 2
+text = "Equipo"
+
+[node name="MissionButton" type="Button" parent="SafeArea/Center/MainPanel/Margin/MainLayout/RightColumn/Body/Navigation"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+focus_mode = 2
+text = "Misión"
+
+[node name="InventoryButton" type="Button" parent="SafeArea/Center/MainPanel/Margin/MainLayout/RightColumn/Body/Navigation"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+focus_mode = 2
+text = "Inventario"
+
+[node name="SaveButton" type="Button" parent="SafeArea/Center/MainPanel/Margin/MainLayout/RightColumn/Body/Navigation"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+focus_mode = 2
+text = "Guardar partida"
+
+[node name="QuitButton" type="Button" parent="SafeArea/Center/MainPanel/Margin/MainLayout/RightColumn/Body/Navigation"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+focus_mode = 2
+text = "Salir"
+
+[node name="NavSpacer" type="Control" parent="SafeArea/Center/MainPanel/Margin/MainLayout/RightColumn/Body/Navigation"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="ContentPanel" type="PanelContainer" parent="SafeArea/Center/MainPanel/Margin/MainLayout/RightColumn/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ContentMargin" type="MarginContainer" parent="SafeArea/Center/MainPanel/Margin/MainLayout/RightColumn/Body/ContentPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 16
+
+[node name="ContentScroll" type="ScrollContainer" parent="SafeArea/Center/MainPanel/Margin/MainLayout/RightColumn/Body/ContentPanel/ContentMargin"]
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="ContentContainer" type="VBoxContainer" parent="SafeArea/Center/MainPanel/Margin/MainLayout/RightColumn/Body/ContentPanel/ContentMargin/ContentScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10

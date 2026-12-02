@@ -1,0 +1,307 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/exterior_scene.gd" id="1_exterior"]
+[ext_resource type="Resource" path="res://resources/player_battler.tres" id="2_battler"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/enemy_overworld.tscn" id="4_enemy"]
+[ext_resource type="Resource" path="res://resources/enemy_battler_east.tres" id="5_enemy_data"]
+[ext_resource type="PackedScene" path="res://scenes/dialog_ui.tscn" id="6_dialog"]
+[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="7_pause"]
+[ext_resource type="PackedScene" path="res://scenes/door_trigger.tscn" id="8_door"]
+[ext_resource type="PackedScene" path="res://scenes/interactable_prop.tscn" id="9_prop"]
+[ext_resource type="Resource" path="res://resources/item_superpocion.tres" id="10_super_potion"]
+[ext_resource type="PackedScene" path="res://scenes/exterior_visuals.tscn" id="11_visuals"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hwall"]
+size = Vector2(2000, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vwall"]
+size = Vector2(40, 1400)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_house"]
+size = Vector2(240, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tree"]
+size = Vector2(80, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rock"]
+size = Vector2(120, 120)
+
+[node name="EastZone" type="Node2D"]
+script = ExtResource("1_exterior")
+player_battler_data = ExtResource("2_battler")
+zone_name = "Zona Este"
+scene_path = "res://scenes/east_zone.tscn"
+default_spawn = Vector2(200, 700)
+
+[node name="Ground" type="ColorRect" parent="."]
+offset_right = 2000.0
+offset_bottom = 1400.0
+color = Color(0.24, 0.38, 0.34, 1)
+
+[node name="ExteriorVisuals" parent="." instance=ExtResource("11_visuals")]
+zone_style = 2
+map_size = Vector2i(2000, 1400)
+
+[node name="EnvironmentDetails" type="Node2D" parent="."]
+
+[node name="CoastStrip" type="ColorRect" parent="EnvironmentDetails"]
+offset_left = 1840.0
+offset_right = 2000.0
+offset_bottom = 1400.0
+color = Color(0.18, 0.38, 0.52, 1)
+
+[node name="SandBeach" type="ColorRect" parent="EnvironmentDetails"]
+offset_left = 1720.0
+offset_top = 220.0
+offset_right = 1840.0
+offset_bottom = 1240.0
+color = Color(0.78, 0.70, 0.50, 1)
+
+[node name="MainTrail" type="ColorRect" parent="EnvironmentDetails"]
+offset_left = 120.0
+offset_top = 660.0
+offset_right = 1740.0
+offset_bottom = 740.0
+color = Color(0.66, 0.58, 0.42, 1)
+
+[node name="NorthTrail" type="ColorRect" parent="EnvironmentDetails"]
+offset_left = 460.0
+offset_top = 480.0
+offset_right = 540.0
+offset_bottom = 700.0
+color = Color(0.66, 0.58, 0.42, 1)
+
+[node name="MeadowPatch1" type="ColorRect" parent="EnvironmentDetails"]
+offset_left = 260.0
+offset_top = 820.0
+offset_right = 620.0
+offset_bottom = 1080.0
+color = Color(0.30, 0.46, 0.30, 1)
+
+[node name="MeadowPatch2" type="ColorRect" parent="EnvironmentDetails"]
+offset_left = 1380.0
+offset_top = 760.0
+offset_right = 1660.0
+offset_bottom = 1020.0
+color = Color(0.30, 0.46, 0.30, 1)
+
+[node name="EnemyClearing" type="ColorRect" parent="EnvironmentDetails"]
+offset_left = 1460.0
+offset_top = 840.0
+offset_right = 1740.0
+offset_bottom = 1080.0
+color = Color(0.38, 0.50, 0.38, 1)
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="TopWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(1000, 20)
+
+[node name="ColorRect" type="ColorRect" parent="Walls/TopWall"]
+offset_left = -1000.0
+offset_top = -20.0
+offset_right = 1000.0
+offset_bottom = 20.0
+color = Color(0.24, 0.22, 0.20, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/TopWall"]
+shape = SubResource("RectangleShape2D_hwall")
+
+[node name="BottomWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(1000, 1380)
+
+[node name="ColorRect" type="ColorRect" parent="Walls/BottomWall"]
+offset_left = -1000.0
+offset_top = -20.0
+offset_right = 1000.0
+offset_bottom = 20.0
+color = Color(0.24, 0.22, 0.20, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/BottomWall"]
+shape = SubResource("RectangleShape2D_hwall")
+
+[node name="LeftWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(20, 700)
+
+[node name="ColorRect" type="ColorRect" parent="Walls/LeftWall"]
+offset_left = -20.0
+offset_top = -700.0
+offset_right = 20.0
+offset_bottom = 700.0
+color = Color(0.24, 0.22, 0.20, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/LeftWall"]
+shape = SubResource("RectangleShape2D_vwall")
+
+[node name="RightWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(1980, 700)
+
+[node name="ColorRect" type="ColorRect" parent="Walls/RightWall"]
+offset_left = -20.0
+offset_top = -700.0
+offset_right = 20.0
+offset_bottom = 700.0
+color = Color(0.24, 0.22, 0.20, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/RightWall"]
+shape = SubResource("RectangleShape2D_vwall")
+
+[node name="ObstacleRock1" type="StaticBody2D" parent="Walls"]
+position = Vector2(850, 950)
+
+[node name="ColorRect" type="ColorRect" parent="Walls/ObstacleRock1"]
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = 60.0
+color = Color(0.44, 0.44, 0.46, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/ObstacleRock1"]
+shape = SubResource("RectangleShape2D_rock")
+
+[node name="Tree1" type="StaticBody2D" parent="Walls"]
+position = Vector2(360, 1100)
+
+[node name="ColorRect" type="ColorRect" parent="Walls/Tree1"]
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.10, 0.26, 0.12, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Tree1"]
+shape = SubResource("RectangleShape2D_tree")
+
+[node name="Tree2" type="StaticBody2D" parent="Walls"]
+position = Vector2(1040, 1080)
+
+[node name="ColorRect" type="ColorRect" parent="Walls/Tree2"]
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.10, 0.26, 0.12, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Tree2"]
+shape = SubResource("RectangleShape2D_tree")
+
+[node name="Tree3" type="StaticBody2D" parent="Walls"]
+position = Vector2(1520, 420)
+
+[node name="ColorRect" type="ColorRect" parent="Walls/Tree3"]
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.10, 0.26, 0.12, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Tree3"]
+shape = SubResource("RectangleShape2D_tree")
+
+[node name="Houses" type="Node2D" parent="."]
+
+[node name="EastHouse1" type="StaticBody2D" parent="Houses"]
+position = Vector2(500, 400)
+
+[node name="ColorRect" type="ColorRect" parent="Houses/EastHouse1"]
+offset_left = -120.0
+offset_top = -80.0
+offset_right = 120.0
+offset_bottom = 80.0
+color = Color(0.64, 0.56, 0.40, 1)
+
+[node name="Roof" type="ColorRect" parent="Houses/EastHouse1"]
+offset_left = -128.0
+offset_top = -96.0
+offset_right = 128.0
+offset_bottom = -60.0
+color = Color(0.36, 0.32, 0.24, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Houses/EastHouse1"]
+shape = SubResource("RectangleShape2D_house")
+
+[node name="Label" type="Label" parent="Houses/EastHouse1"]
+offset_left = -80.0
+offset_top = -30.0
+offset_right = 80.0
+offset_bottom = -4.0
+horizontal_alignment = 1
+text = "Casa de la Costa"
+
+[node name="DoorEastHouse1" parent="Houses" instance=ExtResource("8_door")]
+position = Vector2(500, 490)
+target_scene = "res://scenes/east_house1.tscn"
+spawn_offset = Vector2(0, 50)
+prompt_text = "Entrar en la Casa de la Costa"
+
+[node name="EastHouse2" type="StaticBody2D" parent="Houses"]
+position = Vector2(1250, 350)
+
+[node name="ColorRect" type="ColorRect" parent="Houses/EastHouse2"]
+offset_left = -120.0
+offset_top = -80.0
+offset_right = 120.0
+offset_bottom = 80.0
+color = Color(0.56, 0.52, 0.44, 1)
+
+[node name="Roof" type="ColorRect" parent="Houses/EastHouse2"]
+offset_left = -128.0
+offset_top = -96.0
+offset_right = 128.0
+offset_bottom = -60.0
+color = Color(0.30, 0.30, 0.26, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Houses/EastHouse2"]
+shape = SubResource("RectangleShape2D_house")
+
+[node name="Label" type="Label" parent="Houses/EastHouse2"]
+offset_left = -80.0
+offset_top = -30.0
+offset_right = 80.0
+offset_bottom = -4.0
+horizontal_alignment = 1
+text = "Casa del Faro"
+
+[node name="DoorEastHouse2" parent="Houses" instance=ExtResource("8_door")]
+position = Vector2(1250, 440)
+target_scene = "res://scenes/east_house2.tscn"
+spawn_offset = Vector2(0, 50)
+prompt_text = "Entrar en la Casa del Faro"
+
+[node name="Portals" type="Node2D" parent="."]
+
+[node name="PortalWest" parent="Portals" instance=ExtResource("8_door")]
+position = Vector2(90, 700)
+target_scene = "res://scenes/world.tscn"
+is_map_portal = true
+portal_spawn = Vector2(2230, 900)
+prompt_text = "Volver al Valle Central"
+
+[node name="PortalNorth" parent="Portals" instance=ExtResource("8_door")]
+position = Vector2(1000, 90)
+target_scene = "res://scenes/northeast_zone.tscn"
+is_map_portal = true
+portal_spawn = Vector2(900, 1210)
+prompt_text = "Viajar a la Zona Noreste"
+
+[node name="Chests" type="Node2D" parent="."]
+
+[node name="EastChest1" parent="Chests" instance=ExtResource("9_prop")]
+position = Vector2(1100, 700)
+prop_mode = 1
+chest_id = "east_chest_1"
+chest_item = ExtResource("10_super_potion")
+display_name = "Cofre"
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(200, 700)
+
+[node name="EnemyOverworld" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(1600, 950)
+enemy_data = ExtResource("5_enemy_data")
+enemy_id = "east_enemy_1"
+
+[node name="DialogUI" parent="." instance=ExtResource("6_dialog")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("7_pause")]

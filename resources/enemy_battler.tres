@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="BattlerData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/battler_data.gd" id="1_battler"]
+[ext_resource type="Script" path="res://scripts/attack_data.gd" id="2_attack"]
+[ext_resource type="Resource" path="res://resources/attack_planta.tres" id="3_planta"]
+[ext_resource type="Resource" path="res://resources/attack_agua.tres" id="4_agua"]
+[ext_resource type="Texture2D" path="res://assets/Characters_free/RPGMAKERMV/Characters_MV.png" id="5_guardian"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_guardian"]
+atlas = ExtResource("5_guardian")
+region = Rect2(96, 0, 48, 96)
+
+[resource]
+script = ExtResource("1_battler")
+battler_name = "Guardián del Bosque"
+portrait = SubResource("AtlasTexture_guardian")
+portrait_modulate = Color(0.82, 1, 0.82, 1)
+overworld_texture = SubResource("AtlasTexture_guardian")
+overworld_modulate = Color(0.82, 1, 0.82, 1)
+max_hp = 85
+attack = 14
+defense = 8
+exp_reward = 40
+element_type = 2
+attacks = Array[ExtResource("2_attack")]([ExtResource("3_planta"), ExtResource("4_agua")])

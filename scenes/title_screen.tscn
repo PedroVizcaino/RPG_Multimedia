@@ -1,0 +1,191 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/title_screen.gd" id="1_title"]
+[ext_resource type="Theme" path="res://resources/ui_theme.tres" id="2_theme"]
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_title")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.07, 0.09, 0.14, 1)
+
+[node name="Glow" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 480.0
+offset_bottom = 240.0
+mouse_filter = 2
+color = Color(0.11, 0.17, 0.24, 0.55)
+
+[node name="SafeArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="Center" type="CenterContainer" parent="SafeArea"]
+layout_mode = 2
+
+[node name="MainPanel" type="PanelContainer" parent="SafeArea/Center"]
+custom_minimum_size = Vector2(560, 540)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="SafeArea/Center/MainPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 32
+
+[node name="Layout" type="VBoxContainer" parent="SafeArea/Center/MainPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="SafeArea/Center/MainPanel/Margin/Layout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.945098, 0.752941, 0.286275, 1)
+theme_override_font_sizes/font_size = 46
+text = "RPG MULTIMEDIA"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="SafeArea/Center/MainPanel/Margin/Layout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65098, 0.701961, 0.780392, 1)
+theme_override_font_sizes/font_size = 18
+text = "Un viaje por el valle"
+horizontal_alignment = 1
+
+[node name="TopSpacer" type="Control" parent="SafeArea/Center/MainPanel/Margin/Layout"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="NewGameButton" type="Button" parent="SafeArea/Center/MainPanel/Margin/Layout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+text = "Nueva Partida"
+
+[node name="ContinueButton" type="Button" parent="SafeArea/Center/MainPanel/Margin/Layout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+text = "Continuar"
+
+[node name="QuitButton" type="Button" parent="SafeArea/Center/MainPanel/Margin/Layout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+text = "Salir"
+
+[node name="BottomSpacer" type="Control" parent="SafeArea/Center/MainPanel/Margin/Layout"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="StatusLabel" type="Label" parent="SafeArea/Center/MainPanel/Margin/Layout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65098, 0.701961, 0.780392, 1)
+theme_override_font_sizes/font_size = 15
+text = "No hay ninguna partida guardada."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ConfirmLayer" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="ConfirmLayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0196078, 0.027451, 0.0392157, 0.72)
+
+[node name="Center" type="CenterContainer" parent="ConfirmLayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ConfirmPanel" type="PanelContainer" parent="ConfirmLayer/Center"]
+custom_minimum_size = Vector2(560, 300)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="ConfirmLayer/Center/ConfirmPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 26
+
+[node name="Layout" type="VBoxContainer" parent="ConfirmLayer/Center/ConfirmPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ConfirmTitle" type="Label" parent="ConfirmLayer/Center/ConfirmPanel/Margin/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.945098, 0.752941, 0.286275, 1)
+theme_override_font_sizes/font_size = 28
+text = "Nueva partida"
+
+[node name="ConfirmMessage" type="Label" parent="ConfirmLayer/Center/ConfirmPanel/Margin/Layout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+text = "Mensaje de confirmación."
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="ConfirmLayer/Center/ConfirmPanel/Margin/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="ConfirmButton" type="Button" parent="ConfirmLayer/Center/ConfirmPanel/Margin/Layout/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Sí"
+
+[node name="CancelButton" type="Button" parent="ConfirmLayer/Center/ConfirmPanel/Margin/Layout/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Cancelar"

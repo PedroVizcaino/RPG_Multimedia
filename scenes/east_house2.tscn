@@ -1,0 +1,187 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interior_scene.gd" id="1_interior"]
+[ext_resource type="Resource" path="res://resources/player_battler.tres" id="2_battler"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/dialog_ui.tscn" id="4_dialog"]
+[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="5_pause"]
+[ext_resource type="PackedScene" path="res://scenes/door_trigger.tscn" id="6_exit"]
+[ext_resource type="PackedScene" path="res://scenes/npc.tscn" id="7_npc"]
+[ext_resource type="Script" path="res://scripts/dialog_option.gd" id="8_option"]
+[ext_resource type="Texture2D" path="res://assets/Characters_free/RPGMAKERMV/Characters_MV.png" id="9_npc_sprites"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hwall"]
+size = Vector2(640, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vwall"]
+size = Vector2(32, 480)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bed"]
+size = Vector2(140, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_table"]
+size = Vector2(100, 60)
+
+[sub_resource type="Resource" id="Resource_tavi_1"]
+script = ExtResource("8_option")
+option_text = "¿Qué se ve desde el faro?"
+npc_response = "Desde arriba se ven las tres zonas: el valle al oeste, la montaña al norte y la costa aquí. Es fácil perderse, así que memoriza los caminos."
+
+[sub_resource type="Resource" id="Resource_tavi_2"]
+script = ExtResource("8_option")
+option_text = "¿Cómo debería combatir?"
+npc_response = "Conoce el tipo del enemigo antes de atacar. El Eléctrico castiga al Agua; el Agua apaga al Fuego; y el Fuego consume a la Planta. La ventaja vale mucho."
+
+[sub_resource type="Resource" id="Resource_tavi_3"]
+script = ExtResource("8_option")
+option_text = "¿Hay algo más que deba saber?"
+npc_response = "Descansa en las camas cuando puedas y guarda a menudo. El mundo es más grande de lo que parece desde este faro."
+
+[node name="EastHouse2" type="Node2D"]
+script = ExtResource("1_interior")
+player_battler_data = ExtResource("2_battler")
+zone_name = "Casa del Faro"
+entry_position = Vector2(320, 380)
+scene_path = "res://scenes/east_house2.tscn"
+
+[node name="Backdrop" type="ColorRect" parent="."]
+offset_left = -400.0
+offset_top = -300.0
+offset_right = 1040.0
+offset_bottom = 780.0
+color = Color(0.05, 0.05, 0.07, 1)
+mouse_filter = 2
+z_index = -10
+
+[node name="Ground" type="ColorRect" parent="."]
+offset_right = 640.0
+offset_bottom = 480.0
+color = Color(0.31, 0.31, 0.30, 1)
+mouse_filter = 2
+
+[node name="FloorDetails" type="Node2D" parent="."]
+
+[node name="Rug" type="ColorRect" parent="FloorDetails"]
+offset_left = 250.0
+offset_top = 350.0
+offset_right = 390.0
+offset_bottom = 462.0
+color = Color(0.36, 0.30, 0.42, 1)
+mouse_filter = 2
+
+[node name="RugStripe" type="ColorRect" parent="FloorDetails"]
+offset_left = 310.0
+offset_top = 350.0
+offset_right = 330.0
+offset_bottom = 462.0
+color = Color(0.72, 0.62, 0.78, 1)
+mouse_filter = 2
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="TopWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(320, 16)
+
+[node name="ColorRect" type="ColorRect" parent="Walls/TopWall"]
+offset_left = -320.0
+offset_top = -16.0
+offset_right = 320.0
+offset_bottom = 16.0
+color = Color(0.16, 0.16, 0.17, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/TopWall"]
+shape = SubResource("RectangleShape2D_hwall")
+
+[node name="BottomWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(320, 464)
+
+[node name="ColorRect" type="ColorRect" parent="Walls/BottomWall"]
+offset_left = -320.0
+offset_top = -16.0
+offset_right = 320.0
+offset_bottom = 16.0
+color = Color(0.16, 0.16, 0.17, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/BottomWall"]
+shape = SubResource("RectangleShape2D_hwall")
+
+[node name="LeftWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(16, 240)
+
+[node name="ColorRect" type="ColorRect" parent="Walls/LeftWall"]
+offset_left = -16.0
+offset_top = -240.0
+offset_right = 16.0
+offset_bottom = 240.0
+color = Color(0.16, 0.16, 0.17, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/LeftWall"]
+shape = SubResource("RectangleShape2D_vwall")
+
+[node name="RightWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(624, 240)
+
+[node name="ColorRect" type="ColorRect" parent="Walls/RightWall"]
+offset_left = -16.0
+offset_top = -240.0
+offset_right = 16.0
+offset_bottom = 240.0
+color = Color(0.16, 0.16, 0.17, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/RightWall"]
+shape = SubResource("RectangleShape2D_vwall")
+
+[node name="Furniture" type="Node2D" parent="."]
+
+[node name="Bed" type="StaticBody2D" parent="Furniture"]
+position = Vector2(480, 190)
+
+[node name="ColorRect" type="ColorRect" parent="Furniture/Bed"]
+offset_left = -70.0
+offset_top = -40.0
+offset_right = 70.0
+offset_bottom = 40.0
+color = Color(0.52, 0.48, 0.58, 1)
+
+[node name="Pillow" type="ColorRect" parent="Furniture/Bed"]
+offset_left = -60.0
+offset_top = -32.0
+offset_right = -16.0
+offset_bottom = 0.0
+color = Color(0.86, 0.84, 0.80, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Bed"]
+shape = SubResource("RectangleShape2D_bed")
+
+[node name="Table" type="StaticBody2D" parent="Furniture"]
+position = Vector2(180, 220)
+
+[node name="ColorRect" type="ColorRect" parent="Furniture/Table"]
+offset_left = -50.0
+offset_top = -30.0
+offset_right = 50.0
+offset_bottom = 30.0
+color = Color(0.38, 0.34, 0.26, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Table"]
+shape = SubResource("RectangleShape2D_table")
+
+[node name="NpcTavi" parent="." instance=ExtResource("7_npc")]
+position = Vector2(320, 150)
+npc_name = "Tavi"
+sprite_texture = ExtResource("9_npc_sprites")
+sprite_region = Rect2(288, 0, 48, 96)
+greeting_text = "Desde aquí arriba se entiende el mundo. Soy Tavi, farero de la costa. ¿Qué quieres saber antes de seguir tu ruta?"
+options = Array[ExtResource("8_option")]([SubResource("Resource_tavi_1"), SubResource("Resource_tavi_2"), SubResource("Resource_tavi_3")])
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(320, 380)
+
+[node name="ExitDoor" parent="." instance=ExtResource("6_exit")]
+position = Vector2(320, 440)
+is_exit = true
+prompt_text = "Salir"
+
+[node name="DialogUI" parent="." instance=ExtResource("4_dialog")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("5_pause")]

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="BattlerData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/battler_data.gd" id="1_battler"]
+[ext_resource type="Script" path="res://scripts/attack_data.gd" id="2_attack"]
+[ext_resource type="Resource" path="res://resources/attack_agua.tres" id="3_agua"]
+[ext_resource type="Resource" path="res://resources/attack_planta.tres" id="4_planta"]
+[ext_resource type="Resource" path="res://resources/attack_electrico.tres" id="5_electrico"]
+[ext_resource type="Texture2D" path="res://resources/portrait_lia.tres" id="6_portrait"]
+
+[resource]
+script = ExtResource("1_battler")
+battler_name = "Lía"
+portrait = ExtResource("6_portrait")
+level = 1
+current_exp = 0
+exp_to_next_level = 50
+max_hp = 90
+current_hp = 90
+attack = 14
+defense = 12
+element_type = 1
+attacks = Array[ExtResource("2_attack")]([ExtResource("3_agua"), ExtResource("4_planta"), ExtResource("5_electrico")])
