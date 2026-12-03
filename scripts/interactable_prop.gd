@@ -149,8 +149,10 @@ func _refresh_visual_state() -> void:
 		_accent.visible = false
 		_chest_sprite.visible = false
 		_bed_sprite.visible = true
-		_bed_sprite.rotation = -PI / 2.0
-		_bed_sprite.scale = Vector2(44.0 / 48.0, 64.0 / 96.0)
+		# Cama del atlas a tamaño nativo: se compensa la escala del nodo para
+		# que los píxeles no se deformen ni se difuminen.
+		_bed_sprite.rotation = 0.0
+		_bed_sprite.scale = Vector2(1.0 / absf(scale.x), 1.0 / absf(scale.y))
 		_visual.color = BED_BODY_COLOR
 		_accent.color = BED_PILLOW_COLOR
 		_accent.offset_left = -28.0

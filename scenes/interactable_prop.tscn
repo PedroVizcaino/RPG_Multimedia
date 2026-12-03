@@ -15,7 +15,7 @@ region = Rect2(528, 504, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bed"]
 atlas = ExtResource("2_chests")
-region = Rect2(480, 864, 48, 96)
+region = Rect2(384, 864, 96, 78)
 
 [node name="InteractableProp" type="StaticBody2D"]
 script = ExtResource("1_prop")

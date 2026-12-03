@@ -6,14 +6,109 @@ const INTERIOR_TILESET: TileSet = preload("res://resources/interior_tileset.tres
 const TILE_SIZE: int = 48
 const ROOM_BUILDER_SOURCE_ID: int = 1
 const FURNITURE_SOURCE_ID: int = 0
-const FLOOR_TILE: Vector2i = Vector2i(4, 11)
-const FLOOR_REGION: Rect2 = Rect2(192, 528, 48, 48)
-const WALL_REGION: Rect2 = Rect2(192, 336, 48, 48)
-const RUG_REGION: Rect2 = Rect2(0, 2020, 144, 84)
-const BED_REGION: Rect2 = Rect2(480, 864, 48, 96)
-const TABLE_REGION: Rect2 = Rect2(96, 1728, 96, 96)
-const EXIT_DOOR_REGION: Rect2 = Rect2(336, 384, 48, 48)
-const PLANT_REGION: Rect2 = Rect2(624, 2088, 96, 120)
+const EXIT_DOOR_REGION: Rect2 = Rect2(339, 417, 42, 63)
+const BED_REGION: Rect2 = Rect2(384, 864, 96, 78)
+const WALL_FACE_TOP: float = -64.0
+const WALL_TOP_COLOR: Color = Color(0.16, 0.13, 0.18, 1.0)
+const WALL_EDGE_COLOR: Color = Color(0.36, 0.29, 0.33, 1.0)
+const WALL_THICKNESS: float = 32.0
+
+## Recortes verificados de Interiors_free_48x48.png (fuente 0), a tamaño nativo.
+const FURNITURE_REGIONS: Dictionary = {
+	"shelf_books": Rect2(240, 672, 96, 96),
+	"shelf_books2": Rect2(240, 768, 96, 96),
+	"shelf_white": Rect2(96, 888, 96, 96),
+	"shelf_small": Rect2(304, 888, 66, 96),
+	"window_red": Rect2(342, 1170, 80, 64),
+	"window_gray": Rect2(438, 1170, 80, 64),
+	"frame_gold": Rect2(480, 1275, 36, 48),
+	"frame_gold2": Rect2(540, 1275, 36, 48),
+	"painting_1": Rect2(6, 3390, 39, 45),
+	"painting_2": Rect2(54, 3390, 39, 45),
+	"painting_3": Rect2(102, 3390, 39, 45),
+	"painting_4": Rect2(6, 3486, 39, 45),
+	"painting_5": Rect2(6, 3582, 39, 45),
+	"world_map": Rect2(480, 3195, 96, 57),
+	"plant_tall": Rect2(500, 2138, 56, 96),
+	"plant_small": Rect2(578, 2164, 44, 72),
+	"lamp_red": Rect2(678, 2481, 36, 51),
+	"lamp_red2": Rect2(726, 2475, 36, 57),
+	"floor_lamp": Rect2(528, 2661, 45, 75),
+	"floor_lamp_blue": Rect2(624, 2712, 45, 99),
+	"rug_blue": Rect2(636, 534, 120, 180),
+	"rug_red": Rect2(342, 732, 180, 120),
+	"rug_small": Rect2(543, 762, 72, 54),
+	"rug_green": Rect2(540, 858, 72, 54),
+	"rug_green_square": Rect2(489, 1353, 78, 84),
+	"rug_sand": Rect2(9, 2022, 129, 84),
+	"rug_slate": Rect2(144, 2022, 144, 84),
+	"table_long": Rect2(351, 648, 114, 63),
+	"stool": Rect2(291, 627, 42, 42),
+	"desk": Rect2(246, 1749, 84, 75),
+	"wardrobe": Rect2(342, 2316, 81, 117),
+	"wardrobe_glass": Rect2(537, 2331, 81, 96),
+	"dresser": Rect2(102, 2337, 84, 90),
+	"pot": Rect2(3, 3204, 45, 48),
+	"pot_gold": Rect2(51, 3204, 45, 48),
+	"basket_greens": Rect2(3, 2568, 45, 51),
+	"basket_fruit": Rect2(51, 2565, 42, 54),
+	"side_table_plants": Rect2(576, 2478, 96, 66),
+	"globe": Rect2(579, 3171, 39, 63),
+	"fireplace": Rect2(192, 3300, 96, 72),
+}
+
+## Estilo de cada casa: suelo (bloque 3×2 de Room_Builder), fila de la pared
+## (2 tiles de alto) y la decoración que se coloca sin bloquear caminos.
+const INTERIOR_STYLES: Dictionary = {
+	"house1": {
+		"floor": Vector2i(11, 13), "wall_row": 11, "rug": "rug_red",
+		"wall": ["window_red", "painting_2", "window_red"],
+		"top": ["shelf_books", "plant_tall", "dresser", "lamp_red"],
+		"corners": ["plant_small", "pot", "basket_fruit"],
+	},
+	"house2": {
+		"floor": Vector2i(11, 7), "wall_row": 5, "rug": "rug_red",
+		"wall": ["window_red", "frame_gold", "window_red"],
+		"top": ["wardrobe", "plant_tall", "shelf_small", "lamp_red2"],
+		"corners": ["plant_small", "basket_greens", "pot_gold"],
+	},
+	"house3": {
+		"floor": Vector2i(11, 13), "wall_row": 7, "rug": "rug_blue",
+		"wall": ["window_red", "world_map", "painting_1", "window_red"],
+		"top": ["shelf_books", "shelf_books2", "side_table_plants", "plant_tall", "floor_lamp"],
+		"corners": ["plant_small", "pot", "basket_fruit", "stool"],
+	},
+	"north_house1": {
+		"floor": Vector2i(11, 13), "wall_row": 13, "rug": "rug_green_square",
+		"wall": ["window_gray", "painting_5", "window_gray"],
+		"top": ["shelf_books2", "plant_tall", "wardrobe_glass", "floor_lamp"],
+		"corners": ["plant_small", "pot", "basket_greens"],
+	},
+	"east_house1": {
+		"floor": Vector2i(11, 9), "wall_row": 9, "rug": "rug_blue",
+		"wall": ["window_gray", "painting_3", "window_gray"],
+		"top": ["shelf_white", "plant_tall", "dresser", "floor_lamp_blue"],
+		"corners": ["plant_small", "pot_gold", "basket_fruit"],
+	},
+	"east_house2": {
+		"floor": Vector2i(11, 7), "wall_row": 9, "rug": "rug_sand",
+		"wall": ["window_gray", "frame_gold2", "window_gray"],
+		"top": ["shelf_small", "plant_tall", "wardrobe", "lamp_red"],
+		"corners": ["plant_small", "basket_greens", "pot"],
+	},
+	"west_house1": {
+		"floor": Vector2i(11, 11), "wall_row": 17, "rug": "rug_slate",
+		"wall": ["window_gray", "world_map", "window_gray"],
+		"top": ["shelf_books", "globe", "shelf_books2", "floor_lamp"],
+		"corners": ["plant_small", "pot", "stool"],
+	},
+	"northeast_house1": {
+		"floor": Vector2i(11, 5), "wall_row": 15, "rug": "rug_green",
+		"wall": ["window_red", "painting_4", "window_red"],
+		"top": ["fireplace", "shelf_books2", "plant_tall", "lamp_red2"],
+		"corners": ["plant_small", "pot_gold", "basket_greens"],
+	},
+}
 
 @export var player_battler_data: BattlerData
 @export var zone_name: String = "Interior"
@@ -38,8 +133,8 @@ func _ready() -> void:
 	var resolved_scene_path: String = scene_path if not scene_path.is_empty() else scene_file_path
 	var room_rect: Rect2 = Rect2(ground.position, ground.size)
 	_apply_interior_tiles(room_rect)
-
-	player.set_camera_limits(Rect2i(Vector2i(room_rect.position), Vector2i(room_rect.size)))
+	_apply_camera_framing(room_rect)
+	get_viewport().size_changed.connect(_apply_camera_framing.bind(room_rect))
 
 	if _state != null:
 		_state.setup(player_battler_data, zone_name, room_rect)
@@ -60,107 +155,204 @@ func _apply_interior_tiles(room_rect: Rect2) -> void:
 	backdrop.visible = true
 	backdrop.z_index = -10
 	backdrop.z_as_relative = false
+	backdrop.color = WALL_TOP_COLOR.darkened(0.35)
 	ground.visible = false
+	var style: Dictionary = _get_interior_style()
+
+	_build_floor(room_rect, style.get("floor", Vector2i(11, 13)))
+	_build_walls(room_rect, int(style.get("wall_row", 11)))
+
+	var blockers: Array[Rect2] = _collect_layout_blockers(room_rect)
+	_build_furniture_visuals(blockers)
+	for visual_group_name: String in ["FloorDetails", "Walls", "Furniture"]:
+		var visual_group: Node = get_node_or_null(visual_group_name)
+		if visual_group != null:
+			_replace_color_rects_recursive(visual_group, style)
+	_add_exit_door_visual(room_rect)
+	_decorate_room(room_rect, style, blockers)
+
+
+func _get_interior_style() -> Dictionary:
+	var source_path: String = scene_path if not scene_path.is_empty() else scene_file_path
+	var key: String = source_path.get_file().get_basename()
+	if INTERIOR_STYLES.has(key):
+		return INTERIOR_STYLES[key]
+	return INTERIOR_STYLES["house1"]
+
+
+## Centra la habitación en pantalla: si es más pequeña que la vista, los
+## límites de cámara se amplían a ambos lados en lugar de pegarla a una esquina.
+func _apply_camera_framing(room_rect: Rect2) -> void:
+	var content: Rect2 = Rect2(
+		room_rect.position + Vector2(0.0, WALL_FACE_TOP - 16.0),
+		room_rect.size + Vector2(0.0, 16.0 - WALL_FACE_TOP)
+	)
+	var view_size: Vector2 = get_viewport_rect().size
+	var limits: Rect2 = content
+	if content.size.x < view_size.x:
+		limits = limits.grow_individual((view_size.x - content.size.x) / 2.0, 0.0, (view_size.x - content.size.x) / 2.0, 0.0)
+	if content.size.y < view_size.y:
+		limits = limits.grow_individual(0.0, (view_size.y - content.size.y) / 2.0, 0.0, (view_size.y - content.size.y) / 2.0)
+	player.set_camera_limits(Rect2i(
+		Vector2i(floori(limits.position.x), floori(limits.position.y)),
+		Vector2i(ceili(limits.size.x), ceili(limits.size.y))
+	))
+
+
+func _build_floor(room_rect: Rect2, floor_origin: Vector2i) -> void:
 	var floor_layer: TileMapLayer = TileMapLayer.new()
 	floor_layer.name = "InteriorFloorTiles"
 	floor_layer.tile_set = INTERIOR_TILESET
+	floor_layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	floor_layer.position = room_rect.position
 	_set_interior_visual_order(floor_layer, -5)
 	add_child(floor_layer)
 
-	var tile_columns: int = ceili(room_rect.size.x / float(TILE_SIZE))
-	var tile_rows: int = ceili(room_rect.size.y / float(TILE_SIZE))
+	# Se recorta a celdas completas: el resto queda bajo el muro de 32 px.
+	var tile_columns: int = floori(room_rect.size.x / float(TILE_SIZE))
+	var tile_rows: int = floori(room_rect.size.y / float(TILE_SIZE))
 	for y: int in range(tile_rows):
 		for x: int in range(tile_columns):
+			# Los suelos del atlas son bloques 3×2 que encajan sin costuras.
 			floor_layer.set_cell(
 				Vector2i(x, y),
 				ROOM_BUILDER_SOURCE_ID,
-				FLOOR_TILE
+				floor_origin + Vector2i(posmod(x, 3), posmod(y, 2))
 			)
 
-	_add_interior_plant(room_rect)
-	_add_bed_visuals_recursive(self)
-	for visual_group_name: String in ["FloorDetails", "Walls", "Furniture"]:
-		var visual_group: Node = get_node_or_null(visual_group_name)
-		if visual_group != null:
-			_replace_color_rects_recursive(visual_group)
-	_add_exit_door_visual()
+
+## Pared superior con frontal de dos tiles (sin escalar) y remates oscuros
+## nítidos en los laterales, la parte inferior y el borde del techo.
+func _build_walls(room_rect: Rect2, wall_row: int) -> void:
+	var walls_root: Node2D = Node2D.new()
+	walls_root.name = "InteriorWallVisuals"
+	add_child(walls_root)
+
+	var face_left: float = room_rect.position.x + WALL_THICKNESS
+	var face_right: float = room_rect.end.x - WALL_THICKNESS
+	var face_top: float = room_rect.position.y + WALL_FACE_TOP
+	var x: float = face_left
+	while x < face_right:
+		for row_offset: int in range(2):
+			var tile: Sprite2D = _make_sprite(
+				ROOM_BUILDER_SOURCE_ID,
+				Rect2(48, (wall_row + row_offset) * TILE_SIZE, TILE_SIZE, TILE_SIZE)
+			)
+			if tile == null:
+				return
+			tile.centered = false
+			tile.position = to_local(Vector2(x, face_top + row_offset * TILE_SIZE))
+			_set_interior_visual_order(tile, -4)
+			walls_root.add_child(tile)
+		x += TILE_SIZE
+
+	var top: float = room_rect.position.y + WALL_FACE_TOP - 24.0
+	var bands: Array[Rect2] = [
+		Rect2(room_rect.position.x, top, room_rect.size.x, room_rect.position.y + WALL_FACE_TOP - top),
+		Rect2(room_rect.position.x, top, WALL_THICKNESS, room_rect.end.y - top),
+		Rect2(room_rect.end.x - WALL_THICKNESS, top, WALL_THICKNESS, room_rect.end.y - top),
+		Rect2(room_rect.position.x, room_rect.end.y - WALL_THICKNESS, room_rect.size.x, WALL_THICKNESS),
+	]
+	for band: Rect2 in bands:
+		_add_wall_band(walls_root, band)
 
 
-func _add_interior_plant(room_rect: Rect2) -> void:
-	var plant_texture: AtlasTexture = _make_atlas_texture(
-		FURNITURE_SOURCE_ID,
-		PLANT_REGION
-	)
-	if plant_texture == null:
+func _add_wall_band(parent_node: Node2D, band: Rect2) -> void:
+	var edge: ColorRect = ColorRect.new()
+	edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	edge.color = WALL_EDGE_COLOR
+	edge.position = to_local(band.position)
+	edge.size = band.size
+	_set_interior_visual_order(edge, -3)
+	parent_node.add_child(edge)
+
+	var fill: ColorRect = ColorRect.new()
+	fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fill.color = WALL_TOP_COLOR
+	fill.position = to_local(band.position + Vector2(4.0, 4.0))
+	fill.size = band.size - Vector2(8.0, 8.0)
+	_set_interior_visual_order(fill, -3)
+	parent_node.add_child(fill)
+
+
+## Zonas que la decoración no puede ocupar: muebles con colisión, NPCs,
+## camas interactivas, la entrada y el pasillo central de la puerta.
+func _collect_layout_blockers(room_rect: Rect2) -> Array[Rect2]:
+	var blockers: Array[Rect2] = []
+	var center_x: float = room_rect.get_center().x
+	blockers.append(Rect2(center_x - 64.0, room_rect.position.y + WALL_THICKNESS + 72.0, 128.0, room_rect.size.y))
+	blockers.append(Rect2(exit_door.global_position - Vector2(90.0, 170.0), Vector2(180.0, 220.0)))
+	blockers.append(Rect2(entry_position - Vector2(70.0, 90.0), Vector2(140.0, 150.0)))
+	for node: Node in find_children("*", "", true, false):
+		if node is NPC:
+			var npc_position: Vector2 = (node as Node2D).global_position
+			blockers.append(Rect2(npc_position - Vector2(64.0, 110.0), Vector2(128.0, 170.0)))
+		elif node is InteractableProp:
+			var prop_position: Vector2 = (node as Node2D).global_position
+			blockers.append(Rect2(prop_position - Vector2(90.0, 70.0), Vector2(180.0, 140.0)))
+		elif node is CollisionShape2D and str(node.get_path()).contains("/Furniture/"):
+			var shape_node: CollisionShape2D = node as CollisionShape2D
+			var rect_shape: RectangleShape2D = shape_node.shape as RectangleShape2D
+			if rect_shape != null:
+				var size: Vector2 = rect_shape.size * shape_node.global_scale.abs()
+				blockers.append(Rect2(shape_node.global_position - size / 2.0, size).grow(56.0))
+	return blockers
+
+
+func _build_furniture_visuals(blockers: Array[Rect2]) -> void:
+	var furniture: Node = get_node_or_null("Furniture")
+	if furniture == null:
 		return
-
-	var plant: Sprite2D = Sprite2D.new()
-	plant.name = "InteriorPlant"
-	plant.texture = plant_texture
-	plant.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	plant.position = room_rect.position + Vector2(72.0, 120.0)
-	plant.scale = Vector2(0.6, 0.6)
-	_set_interior_visual_order(plant, 0)
-	add_child(plant)
-
-
-func _add_bed_visuals_recursive(node: Node) -> void:
-	for child: Node in node.get_children():
-		if child is InteractableProp:
+	for child: Node in furniture.get_children():
+		if child is InteractableProp or not child is Node2D:
 			continue
-		if child.name == "Bed" and child is Node2D:
-			_add_bed_visual(child as Node2D)
+		var body: Node2D = child as Node2D
+		var lower_name: String = str(body.name).to_lower()
+		if lower_name == "bed":
+			_add_furniture_sprite(BED_REGION, body.global_position, 0)
+			_add_furniture_sprite(
+				FURNITURE_REGIONS["lamp_red"],
+				body.global_position + Vector2(72.0, -14.0),
+				0
+			)
+		elif lower_name.contains("study"):
+			_add_furniture_sprite(FURNITURE_REGIONS["desk"], body.global_position, 0)
+			_add_furniture_sprite(FURNITURE_REGIONS["stool"], body.global_position + Vector2(0.0, 52.0), 0)
+		elif lower_name.contains("table"):
+			_add_furniture_sprite(FURNITURE_REGIONS["table_long"], body.global_position, 0)
+			_add_furniture_sprite(FURNITURE_REGIONS["stool"], body.global_position + Vector2(-34.0, 50.0), 0)
+			_add_furniture_sprite(FURNITURE_REGIONS["stool"], body.global_position + Vector2(34.0, 50.0), 0)
+			if lower_name.contains("work"):
+				_add_furniture_sprite(FURNITURE_REGIONS["basket_greens"], body.global_position + Vector2(-28.0, -22.0), 1)
 		else:
-			_add_bed_visuals_recursive(child)
+			continue
+		for rect_node: Node in body.find_children("*", "ColorRect", true, false):
+			(rect_node as ColorRect).visible = false
+	# Las camas funcionales también reservan su hueco.
+	for node: Node in find_children("*", "InteractableProp", true, false):
+		blockers.append(Rect2((node as Node2D).global_position - Vector2(70.0, 60.0), Vector2(140.0, 120.0)))
 
 
-func _add_bed_visual(bed_node: Node2D) -> void:
-	var bed_rect: ColorRect = bed_node.find_child(
-		"Visual",
-		true,
-		false
-	) as ColorRect
-	if bed_rect == null:
-		bed_rect = bed_node.find_child("ColorRect", true, false) as ColorRect
-	if bed_rect == null:
-		return
-
-	var bed_rect_bounds: Rect2 = bed_rect.get_global_rect()
-	var bed_texture: AtlasTexture = _make_atlas_texture(
-		FURNITURE_SOURCE_ID,
-		BED_REGION
-	)
-	if bed_texture == null:
-		return
-
-	var target_size: Vector2 = bed_rect_bounds.size
-	var bed_sprite: Sprite2D = Sprite2D.new()
-	bed_sprite.name = "TexturedBed"
-	bed_sprite.texture = bed_texture
-	bed_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	bed_sprite.position = to_local(bed_rect_bounds.get_center())
-	bed_sprite.rotation = _get_bed_rotation(bed_node)
-	bed_sprite.scale = Vector2(
-		target_size.y / BED_REGION.size.x,
-		target_size.x / BED_REGION.size.y
-	)
-	_set_interior_visual_order(bed_sprite, 0)
-	add_child(bed_sprite)
-
-	for visual_node: Node in bed_node.find_children("*", "ColorRect", true, false):
-		var bed_color_rect: ColorRect = visual_node as ColorRect
-		bed_color_rect.visible = false
+func _add_furniture_sprite(region: Rect2, global_center: Vector2, layer: int) -> Sprite2D:
+	var sprite: Sprite2D = _make_sprite(FURNITURE_SOURCE_ID, region)
+	if sprite == null:
+		return null
+	# Esquina en píxel entero: evita medios píxeles en sprites de tamaño impar.
+	sprite.centered = false
+	sprite.position = (to_local(global_center) - region.size / 2.0).round()
+	_set_interior_visual_order(sprite, layer)
+	add_child(sprite)
+	return sprite
 
 
-func _get_bed_rotation(bed_node: Node2D) -> float:
-	var pillow: ColorRect = bed_node.find_child("Pillow", true, false) as ColorRect
-	if pillow == null:
-		return -PI / 2.0
-	var pillow_is_on_right: bool = (
-		pillow.get_global_rect().get_center().x > bed_node.global_position.x
-	)
-	return PI / 2.0 if pillow_is_on_right else -PI / 2.0
+func _make_sprite(source_id: int, region: Rect2) -> Sprite2D:
+	var texture: AtlasTexture = _make_atlas_texture(source_id, region)
+	if texture == null:
+		return null
+	var sprite: Sprite2D = Sprite2D.new()
+	sprite.texture = texture
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	return sprite
 
 
 func _make_atlas_texture(source_id: int, region: Rect2) -> AtlasTexture:
@@ -177,83 +369,118 @@ func _make_atlas_texture(source_id: int, region: Rect2) -> AtlasTexture:
 	return atlas_texture
 
 
-func _replace_color_rects_recursive(node: Node) -> void:
+## Los ColorRect de marcador se ocultan; la alfombra se sustituye por una
+## alfombra del atlas a tamaño nativo, centrada en el mismo sitio.
+func _replace_color_rects_recursive(node: Node, style: Dictionary) -> void:
 	for child: Node in node.get_children():
 		if child == ground or child.name == "Backdrop":
 			continue
 		if child is ColorRect:
 			var color_rect: ColorRect = child as ColorRect
-			if _is_inside_bed(color_rect) or color_rect.name == "RugStripe":
-				color_rect.visible = false
-			else:
-				_replace_color_rect_with_atlas_sprite(color_rect)
-		else:
-			_replace_color_rects_recursive(child)
+			if color_rect.name == "Rug":
+				var rug_name: String = str(style.get("rug", "rug_red"))
+				_add_furniture_sprite(FURNITURE_REGIONS[rug_name], color_rect.get_global_rect().get_center(), -2)
+			elif color_rect.name == "HearthGlow":
+				_add_furniture_sprite(FURNITURE_REGIONS["rug_small"], color_rect.get_global_rect().get_center(), -2)
+			color_rect.visible = false
+		elif not child is InteractableProp:
+			_replace_color_rects_recursive(child, style)
 
 
-func _replace_color_rect_with_atlas_sprite(rect: ColorRect) -> void:
-	var global_rect: Rect2 = rect.get_global_rect()
-	if global_rect.size.x <= 0.0 or global_rect.size.y <= 0.0:
-		return
+## Cuadros y ventanas en el frontal de la pared, muebles pegados a ella y
+## plantas o cestas en las esquinas. Solo los muebles grandes tienen colisión
+## (en su base), y nunca se colocan sobre los huecos de paso.
+func _decorate_room(room_rect: Rect2, style: Dictionary, blockers: Array[Rect2]) -> void:
+	var inner_left: float = room_rect.position.x + WALL_THICKNESS
+	var inner_right: float = room_rect.end.x - WALL_THICKNESS
+	var inner_width: float = inner_right - inner_left
 
-	if str(rect.get_path()).contains("/Walls/"):
-		_tile_wall_visual(rect, global_rect)
-		return
+	var wall_items: Array = style.get("wall", [])
+	for index: int in range(wall_items.size()):
+		var fraction: float = (float(index) + 0.5) / float(wall_items.size())
+		var region: Rect2 = FURNITURE_REGIONS[wall_items[index]]
+		var center: Vector2 = Vector2(
+			inner_left + inner_width * fraction,
+			room_rect.position.y + WALL_FACE_TOP + 44.0
+		)
+		_add_furniture_sprite(region, center, -1)
 
-	var atlas_texture: AtlasTexture = _get_color_rect_texture(rect)
-	if atlas_texture == null:
-		return
+	var wall_line: float = room_rect.position.y + WALL_THICKNESS
+	var top_items: Array = style.get("top", [])
+	var slot_count: int = maxi(1, floori(inner_width / 64.0))
+	var placed_count: int = 0
+	var leftovers: Array = []
+	for item_name: Variant in top_items:
+		var region: Rect2 = FURNITURE_REGIONS[item_name]
+		# Alterna izquierda/derecha para repartir los muebles por la pared.
+		var from_left: bool = placed_count % 2 == 0
+		var item_placed: bool = false
+		for step: int in range(slot_count):
+			var slot: int = step if from_left else slot_count - 1 - step
+			var center_x: float = inner_left + 40.0 + slot * (inner_width - 80.0) / float(maxi(1, slot_count - 1))
+			var rect: Rect2 = Rect2(Vector2(center_x - region.size.x / 2.0, wall_line + 4.0), region.size)
+			if _try_place_decor(rect, region, blockers, room_rect, true):
+				item_placed = true
+				placed_count += 1
+				break
+		if not item_placed:
+			leftovers.append(item_name)
 
-	var visual: Sprite2D = Sprite2D.new()
-	visual.name = "%sTexturedVisual" % rect.name
-	visual.texture = atlas_texture
-	visual.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	visual.position = to_local(global_rect.get_center())
-	visual.scale = global_rect.size / atlas_texture.region.size
-	_set_interior_visual_order(visual, 0)
-	add_child(visual)
-	rect.visible = false
+	# Lo que no cabe junto a la pared superior se apoya en las laterales.
+	var side_index: int = 0
+	for item_name: Variant in leftovers:
+		var region: Rect2 = FURNITURE_REGIONS[item_name]
+		var y: float = wall_line + 120.0
+		var placed: bool = false
+		while y + region.size.y < room_rect.end.y - WALL_THICKNESS - 40.0 and not placed:
+			for side: int in [side_index % 2, (side_index + 1) % 2]:
+				var x: float = inner_left + 4.0 if side == 0 else inner_right - 4.0 - region.size.x
+				if _try_place_decor(Rect2(Vector2(x, y), region.size), region, blockers, room_rect, true):
+					placed = true
+					side_index += 1
+					break
+			y += 48.0
+
+	var corner_items: Array = style.get("corners", [])
+	var corner_points: Array[Vector2] = [
+		Vector2(inner_left + 34.0, room_rect.end.y - WALL_THICKNESS - 40.0),
+		Vector2(inner_right - 34.0, room_rect.end.y - WALL_THICKNESS - 40.0),
+		Vector2(inner_left + 34.0, room_rect.get_center().y + 40.0),
+		Vector2(inner_right - 34.0, room_rect.get_center().y + 40.0),
+	]
+	for index: int in range(mini(corner_items.size(), corner_points.size())):
+		var region: Rect2 = FURNITURE_REGIONS[corner_items[index]]
+		var rect: Rect2 = Rect2(corner_points[index] - region.size / 2.0, region.size)
+		_try_place_decor(rect, region, blockers, room_rect, region.size.y > 56.0)
 
 
-func _tile_wall_visual(rect: ColorRect, global_rect: Rect2) -> void:
-	var atlas_texture: AtlasTexture = _make_atlas_texture(
-		ROOM_BUILDER_SOURCE_ID,
-		WALL_REGION
-	)
-	if atlas_texture == null:
-		return
-
-	var is_horizontal: bool = global_rect.size.x >= global_rect.size.y
-	var run_length: float = global_rect.size.x if is_horizontal else global_rect.size.y
-	var segment_count: int = ceili(run_length / TILE_SIZE)
-	var segment_length: float = run_length / float(segment_count)
-	for index: int in range(segment_count):
-		var wall_tile: Sprite2D = Sprite2D.new()
-		wall_tile.name = "WallTextureTile_%s_%02d" % [rect.get_parent().name, index]
-		wall_tile.texture = atlas_texture
-		wall_tile.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		if is_horizontal:
-			wall_tile.position = to_local(Vector2(
-				global_rect.position.x + (float(index) + 0.5) * segment_length,
-				global_rect.get_center().y
-			))
-			wall_tile.scale = Vector2(
-				segment_length / TILE_SIZE,
-				global_rect.size.y / TILE_SIZE
-			)
-		else:
-			wall_tile.position = to_local(Vector2(
-				global_rect.get_center().x,
-				global_rect.position.y + (float(index) + 0.5) * segment_length
-			))
-			wall_tile.rotation = PI / 2.0
-			wall_tile.scale = Vector2(
-				segment_length / TILE_SIZE,
-				global_rect.size.x / TILE_SIZE
-			)
-		_set_interior_visual_order(wall_tile, 0)
-		add_child(wall_tile)
-	rect.visible = false
+func _try_place_decor(
+	rect: Rect2,
+	region: Rect2,
+	blockers: Array[Rect2],
+	room_rect: Rect2,
+	solid: bool
+) -> bool:
+	var inner: Rect2 = room_rect.grow(-WALL_THICKNESS + 2.0)
+	if not inner.encloses(rect):
+		return false
+	for blocker: Rect2 in blockers:
+		if blocker.intersects(rect):
+			return false
+	_add_furniture_sprite(region, rect.get_center(), 0)
+	blockers.append(rect.grow(12.0))
+	if solid:
+		var body: StaticBody2D = StaticBody2D.new()
+		body.name = "DecorCollision"
+		var shape: CollisionShape2D = CollisionShape2D.new()
+		var box: RectangleShape2D = RectangleShape2D.new()
+		var base_height: float = minf(28.0, rect.size.y * 0.5)
+		box.size = Vector2(maxf(24.0, rect.size.x - 12.0), base_height)
+		shape.shape = box
+		body.add_child(shape)
+		body.position = to_local(Vector2(rect.get_center().x, rect.end.y - base_height / 2.0))
+		add_child(body)
+	return true
 
 
 func _set_interior_visual_order(item: CanvasItem, layer: int) -> void:
@@ -263,52 +490,16 @@ func _set_interior_visual_order(item: CanvasItem, layer: int) -> void:
 	item.z_index = layer
 
 
-func _get_color_rect_texture(rect: ColorRect) -> AtlasTexture:
-	if rect.name == "Rug":
-		return _make_atlas_texture(FURNITURE_SOURCE_ID, RUG_REGION)
-	if _is_table_visual(rect):
-		return _make_atlas_texture(FURNITURE_SOURCE_ID, TABLE_REGION)
-	return _make_atlas_texture(ROOM_BUILDER_SOURCE_ID, FLOOR_REGION)
-
-
-func _is_table_visual(rect: ColorRect) -> bool:
-	var ancestor: Node = rect.get_parent()
-	while ancestor != null and ancestor != self:
-		var node_name: String = str(ancestor.name).to_lower()
-		if node_name.contains("table"):
-			return true
-		ancestor = ancestor.get_parent()
-	return false
-
-
-func _add_exit_door_visual() -> void:
-	var door_texture: AtlasTexture = _make_atlas_texture(
-		FURNITURE_SOURCE_ID,
-		EXIT_DOOR_REGION
-	)
-	if door_texture == null:
-		return
-
+func _add_exit_door_visual(room_rect: Rect2) -> void:
 	var placeholder: ColorRect = exit_door.get_node_or_null("Visual") as ColorRect
 	if placeholder != null:
 		placeholder.visible = false
 
-	var door_sprite: Sprite2D = Sprite2D.new()
-	door_sprite.name = "ExitDoorSprite"
-	door_sprite.texture = door_texture
-	door_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	door_sprite.position = exit_door.position
-	_set_interior_visual_order(door_sprite, 0)
-	add_child(door_sprite)
-
-
-func _is_inside_bed(rect: ColorRect) -> bool:
-	var ancestor: Node = rect.get_parent()
-	while ancestor != null and ancestor != self:
-		if ancestor.name == "Bed":
-			return true
-		ancestor = ancestor.get_parent()
-	return false
+	# Puerta encajada en el muro inferior.
+	var door_center: Vector2 = Vector2(exit_door.global_position.x, room_rect.end.y - WALL_THICKNESS / 2.0)
+	var door_sprite: Sprite2D = _add_furniture_sprite(EXIT_DOOR_REGION, door_center + Vector2(0.0, -8.0), -2)
+	if door_sprite != null:
+		door_sprite.name = "ExitDoorSprite"
 
 
 func _can_open_pause_menu() -> bool:
