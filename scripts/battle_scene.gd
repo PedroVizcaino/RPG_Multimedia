@@ -45,9 +45,14 @@ func setup(p_party: Array[BattlerData], p_enemy_data: BattlerData) -> void:
 
 
 func _ready() -> void:
+	MusicManager.start_battle_music(enemy_data != null and enemy_data.is_boss)
 	return_button.visible = false
 	return_button.pressed.connect(_on_return_button_pressed)
 	_start_battle()
+
+
+func _exit_tree() -> void:
+	MusicManager.end_battle_music()
 
 
 func _start_battle() -> void:
@@ -280,6 +285,7 @@ func _enter_enemy_turn() -> void:
 
 func _enter_win_state() -> void:
 	current_state = BattleState.WIN
+	MusicManager.play_battle_won()
 	var exp_gained: int = maxi(0, enemy_data.exp_reward)
 	var result_lines: PackedStringArray = ["¡Has derrotado a %s!" % enemy_data.battler_name]
 	for member: BattlerData in _party:

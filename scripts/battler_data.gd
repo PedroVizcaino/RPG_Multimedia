@@ -4,6 +4,8 @@ extends Resource
 signal stats_changed
 
 @export var battler_name: String = ""
+## Los jefes usan una pista de combate propia.
+@export var is_boss: bool = false
 @export var level: int = 1
 @export var current_exp: int = 0
 @export var exp_to_next_level: int = 50

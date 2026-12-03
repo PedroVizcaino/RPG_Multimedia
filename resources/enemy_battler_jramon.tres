@@ -14,6 +14,7 @@ region = Rect2(0, 0, 48, 96)
 [resource]
 script = ExtResource("1_battler")
 battler_name = "J.Ramón"
+is_boss = true
 portrait = SubResource("AtlasTexture_jramon")
 overworld_texture = SubResource("AtlasTexture_jramon")
 max_hp = 200
