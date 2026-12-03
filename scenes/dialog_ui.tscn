@@ -12,47 +12,60 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 40.0
-offset_top = -230.0
+offset_top = -236.0
 offset_right = -40.0
-offset_bottom = -24.0
+offset_bottom = -20.0
 grow_horizontal = 2
 grow_vertical = 0
 
 [node name="MarginContainer" type="MarginContainer" parent="DialogPanel"]
 layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 16
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="DialogPanel/MarginContainer"]
+[node name="Row" type="HBoxContainer" parent="DialogPanel/MarginContainer"]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 18
 
-[node name="NpcNameLabel" type="Label" parent="DialogPanel/MarginContainer/VBoxContainer"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "NPC"
-
-[node name="Portrait" type="TextureRect" parent="DialogPanel/MarginContainer/VBoxContainer"]
+[node name="PortraitFrame" type="PanelContainer" parent="DialogPanel/MarginContainer/Row"]
 visible = false
-custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_type_variation = &"PortraitFrame"
+
+[node name="Portrait" type="TextureRect" parent="DialogPanel/MarginContainer/Row/PortraitFrame"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
 texture_filter = 1
 expand_mode = 1
 stretch_mode = 5
 
-[node name="DialogTextLabel" type="Label" parent="DialogPanel/MarginContainer/VBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="DialogPanel/MarginContainer/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="NpcNameLabel" type="Label" parent="DialogPanel/MarginContainer/Row/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+theme_override_font_sizes/font_size = 22
+text = "NPC"
+
+[node name="NameSeparator" type="HSeparator" parent="DialogPanel/MarginContainer/Row/VBoxContainer"]
+layout_mode = 2
+
+[node name="DialogTextLabel" type="Label" parent="DialogPanel/MarginContainer/Row/VBoxContainer"]
 layout_mode = 2
 text = "Texto de ejemplo del NPC."
 autowrap_mode = 3
 
-[node name="OptionsContainer" type="VBoxContainer" parent="DialogPanel/MarginContainer/VBoxContainer"]
+[node name="OptionsContainer" type="VBoxContainer" parent="DialogPanel/MarginContainer/Row/VBoxContainer"]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="CloseButton" type="Button" parent="DialogPanel/MarginContainer/VBoxContainer"]
+[node name="CloseButton" type="Button" parent="DialogPanel/MarginContainer/Row/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 8
-text = "Continuar"
+text = "Continuar  [Enter]"

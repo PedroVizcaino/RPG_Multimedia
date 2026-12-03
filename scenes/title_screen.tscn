@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/title_screen.gd" id="1_title"]
 [ext_resource type="Theme" path="res://resources/ui_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://assets/ui/title_background.png" id="3_bg"]
 
 [node name="TitleScreen" type="Control"]
 layout_mode = 3
@@ -13,23 +14,27 @@ grow_vertical = 2
 theme = ExtResource("2_theme")
 script = ExtResource("1_title")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="BackgroundArt" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.07, 0.09, 0.14, 1)
+texture_filter = 1
+texture = ExtResource("3_bg")
+expand_mode = 1
+stretch_mode = 6
 
-[node name="Glow" type="ColorRect" parent="."]
-layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 480.0
-offset_bottom = 240.0
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
-color = Color(0.11, 0.17, 0.24, 0.55)
+color = Color(0.0784314, 0.0980392, 0.14902, 0.25)
 
 [node name="SafeArea" type="MarginContainer" parent="."]
 layout_mode = 1
@@ -39,81 +44,107 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 32
-theme_override_constants/margin_top = 32
+theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 32
-theme_override_constants/margin_bottom = 32
+theme_override_constants/margin_bottom = 24
 
 [node name="Center" type="CenterContainer" parent="SafeArea"]
 layout_mode = 2
 
-[node name="MainPanel" type="PanelContainer" parent="SafeArea/Center"]
-custom_minimum_size = Vector2(560, 540)
+[node name="Layout" type="VBoxContainer" parent="SafeArea/Center"]
 layout_mode = 2
+theme_override_constants/separation = 18
 
-[node name="Margin" type="MarginContainer" parent="SafeArea/Center/MainPanel"]
+[node name="TitleBlock" type="VBoxContainer" parent="SafeArea/Center/Layout"]
 layout_mode = 2
-theme_override_constants/margin_left = 40
-theme_override_constants/margin_top = 36
-theme_override_constants/margin_right = 40
-theme_override_constants/margin_bottom = 32
+theme_override_constants/separation = 2
 
-[node name="Layout" type="VBoxContainer" parent="SafeArea/Center/MainPanel/Margin"]
+[node name="TitleLabel" type="Label" parent="SafeArea/Center/Layout/TitleBlock"]
 layout_mode = 2
-theme_override_constants/separation = 14
-
-[node name="TitleLabel" type="Label" parent="SafeArea/Center/MainPanel/Margin/Layout"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.945098, 0.752941, 0.286275, 1)
-theme_override_font_sizes/font_size = 46
+theme_type_variation = &"TitleLabel"
 text = "RPG MULTIMEDIA"
 horizontal_alignment = 1
 
-[node name="SubtitleLabel" type="Label" parent="SafeArea/Center/MainPanel/Margin/Layout"]
+[node name="SubtitleLabel" type="Label" parent="SafeArea/Center/Layout/TitleBlock"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.65098, 0.701961, 0.780392, 1)
-theme_override_font_sizes/font_size = 18
-text = "Un viaje por el valle"
+theme_override_colors/font_color = Color(0.952941, 0.917647, 0.823529, 1)
+theme_override_colors/font_outline_color = Color(0.0784314, 0.0980392, 0.14902, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "La Paz de los Cinco Elementos"
 horizontal_alignment = 1
 
-[node name="TopSpacer" type="Control" parent="SafeArea/Center/MainPanel/Margin/Layout"]
-custom_minimum_size = Vector2(0, 18)
+[node name="ElementRow" type="HBoxContainer" parent="SafeArea/Center/Layout/TitleBlock"]
+unique_name_in_owner = true
 layout_mode = 2
-mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
 
-[node name="NewGameButton" type="Button" parent="SafeArea/Center/MainPanel/Margin/Layout"]
+[node name="MainPanel" type="PanelContainer" parent="SafeArea/Center/Layout"]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Margin" type="MarginContainer" parent="SafeArea/Center/Layout/MainPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 6
+
+[node name="Layout" type="VBoxContainer" parent="SafeArea/Center/Layout/MainPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="NewGameButton" type="Button" parent="SafeArea/Center/Layout/MainPanel/Margin/Layout"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 54)
 layout_mode = 2
+theme_type_variation = &"AccentButton"
 text = "Nueva Partida"
 
-[node name="ContinueButton" type="Button" parent="SafeArea/Center/MainPanel/Margin/Layout"]
+[node name="ContinueButton" type="Button" parent="SafeArea/Center/Layout/MainPanel/Margin/Layout"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 54)
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 text = "Continuar"
 
-[node name="QuitButton" type="Button" parent="SafeArea/Center/MainPanel/Margin/Layout"]
+[node name="QuitButton" type="Button" parent="SafeArea/Center/Layout/MainPanel/Margin/Layout"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 54)
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 text = "Salir"
 
-[node name="BottomSpacer" type="Control" parent="SafeArea/Center/MainPanel/Margin/Layout"]
-custom_minimum_size = Vector2(0, 16)
+[node name="StatusSeparator" type="HSeparator" parent="SafeArea/Center/Layout/MainPanel/Margin/Layout"]
 layout_mode = 2
-size_flags_vertical = 3
-mouse_filter = 2
 
-[node name="StatusLabel" type="Label" parent="SafeArea/Center/MainPanel/Margin/Layout"]
+[node name="StatusLabel" type="Label" parent="SafeArea/Center/Layout/MainPanel/Margin/Layout"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.65098, 0.701961, 0.780392, 1)
-theme_override_font_sizes/font_size = 15
+theme_type_variation = &"SubtleLabel"
 text = "No hay ninguna partida guardada."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
+
+[node name="VersionLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -36.0
+offset_right = -16.0
+offset_bottom = -10.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_type_variation = &"SubtleLabel"
+text = "Versión 1.0.0"
+horizontal_alignment = 2
 
 [node name="ConfirmLayer" type="Control" parent="."]
 unique_name_in_owner = true
@@ -160,7 +191,7 @@ theme_override_constants/separation = 16
 [node name="ConfirmTitle" type="Label" parent="ConfirmLayer/Center/ConfirmPanel/Margin/Layout"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.945098, 0.752941, 0.286275, 1)
+theme_type_variation = &"HeaderLabel"
 theme_override_font_sizes/font_size = 28
 text = "Nueva partida"
 

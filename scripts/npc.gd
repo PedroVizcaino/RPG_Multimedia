@@ -8,6 +8,9 @@ signal interaction_requested(
 	portrait: Texture2D
 )
 
+## Fila (dentro del frame de 48x96) donde empieza el busto del retrato de diálogo.
+const BUST_OFFSET_Y: float = 26.0
+
 @export var npc_name: String = "Guía del Valle"
 @export_multiline var greeting_text: String = "¡Hola, viajero! Este valle está lleno de criaturas elementales. ¿Sobre qué quieres saber?"
 @export var options: Array[DialogOption] = []
@@ -39,8 +42,16 @@ func get_portrait_texture() -> Texture2D:
 		return null
 	var portrait_texture: AtlasTexture = AtlasTexture.new()
 	portrait_texture.atlas = sprite_texture
-	portrait_texture.region = sprite_region
+	portrait_texture.region = _get_bust_region()
 	return portrait_texture
+
+
+## Para los personajes de 48x96 se recorta solo la cabeza y los hombros, de modo
+## que el diálogo muestre la cara; el mapa sigue usando el cuerpo entero.
+func _get_bust_region() -> Rect2:
+	if is_equal_approx(sprite_region.size.x, 48.0) and is_equal_approx(sprite_region.size.y, 96.0):
+		return Rect2(sprite_region.position + Vector2(0.0, BUST_OFFSET_Y), Vector2(48.0, 48.0))
+	return sprite_region
 
 
 func set_npc_name(value: String) -> void:

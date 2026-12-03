@@ -8,6 +8,7 @@ enum ConfirmStep {
 }
 
 const TITLE_SCENE_PATH: String = "res://scenes/title_screen.tscn"
+const CONTROLS_SCENE_PATH: String = "res://scenes/controls_screen.tscn"
 
 @onready var _new_game_button: Button = %NewGameButton
 @onready var _continue_button: Button = %ContinueButton
@@ -18,6 +19,8 @@ const TITLE_SCENE_PATH: String = "res://scenes/title_screen.tscn"
 @onready var _confirm_message: Label = %ConfirmMessage
 @onready var _confirm_button: Button = %ConfirmButton
 @onready var _cancel_button: Button = %CancelButton
+@onready var _element_row: HBoxContainer = %ElementRow
+@onready var _version_label: Label = %VersionLabel
 
 var _state: GameStateData
 var _step: ConfirmStep = ConfirmStep.NONE
@@ -35,6 +38,9 @@ func _ready() -> void:
 	_cancel_button.pressed.connect(_close_confirmation)
 
 	_confirm_layer.visible = false
+	for element_type: int in [ElementTypes.Type.FUEGO, ElementTypes.Type.AGUA, ElementTypes.Type.PLANTA, ElementTypes.Type.ELECTRICO]:
+		_element_row.add_child(UIStyle.make_element_badge(element_type, 13))
+	_version_label.text = "Versión %s" % String(ProjectSettings.get_setting("application/config/version", "1.0.0"))
 	_refresh_continue_button()
 	_new_game_button.grab_focus()
 
@@ -70,7 +76,8 @@ func _start_new_game() -> void:
 	if _state == null:
 		_status_label.text = "No se pudo iniciar la partida: falta el estado global."
 		return
-	_state.start_new_game()
+	# Antes de cargar el mundo se muestra la pantalla de controles; ella inicia la partida.
+	SceneManager.start_transition(CONTROLS_SCENE_PATH, Vector2.ZERO, false)
 
 
 func _show_confirmation(step: ConfirmStep) -> void:

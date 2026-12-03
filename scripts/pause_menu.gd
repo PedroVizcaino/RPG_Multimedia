@@ -17,6 +17,7 @@ const TAB_QUIT: StringName = &"quit"
 @onready var name_label: Label = %NameLabel
 @onready var level_label: Label = %LevelLabel
 @onready var type_label: Label = %TypeLabel
+@onready var level_row: HBoxContainer = %LevelRow
 @onready var hp_bar: ProgressBar = %HpBar
 @onready var hp_label: Label = %HpLabel
 @onready var exp_bar: ProgressBar = %ExpBar
@@ -145,10 +146,10 @@ func _update_profile() -> void:
 	name_label.text = player_data.battler_name
 	level_label.text = "Nivel %d" % player_data.level
 	type_label.text = "Tipo: %s" % ElementTypes.get_type_name(player_data.element_type)
+	_set_profile_badge(player_data.element_type)
 	portrait_rect.texture = player_data.portrait
 	portrait_rect.visible = player_data.portrait != null
-	hp_bar.max_value = float(maxi(1, player_data.max_hp))
-	hp_bar.value = float(current_hp)
+	UIStyle.apply_hp_bar(hp_bar, current_hp, player_data.max_hp)
 	hp_label.text = "HP: %d / %d" % [current_hp, player_data.max_hp]
 
 	var exp_requirement: int = maxi(1, player_data.exp_to_next_level)
@@ -163,6 +164,13 @@ func _update_profile() -> void:
 	stats_hp_label.text = "Vida: %d" % player_data.max_hp
 	stats_atk_label.text = "Ataque: %d" % player_data.attack
 	stats_def_label.text = "Defensa: %d" % player_data.defense
+
+
+func _set_profile_badge(element_type: int) -> void:
+	for child: Node in level_row.get_children():
+		if child != level_label and child != type_label:
+			child.queue_free()
+	level_row.add_child(UIStyle.make_element_badge(element_type, 13))
 
 
 func _on_player_stats_changed() -> void:
@@ -237,10 +245,7 @@ func _show_mission() -> void:
 	_add_content_title(str(mission.get("title", "Misión principal")))
 
 	var objective_panel: PanelContainer = PanelContainer.new()
-	objective_panel.add_theme_stylebox_override(
-		"panel",
-		_get_mission_objective_style()
-	)
+	objective_panel.theme_type_variation = &"InnerPanel"
 	objective_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	content_container.add_child(objective_panel)
 
@@ -257,7 +262,8 @@ func _show_mission() -> void:
 
 	var objective_heading: Label = Label.new()
 	objective_heading.text = "Objetivo actual"
-	objective_heading.add_theme_color_override("font_color", Color(0.945, 0.753, 0.286, 1.0))
+	objective_heading.theme_type_variation = &"HeaderLabel"
+	objective_heading.add_theme_font_size_override("font_size", 19)
 	objective_layout.add_child(objective_heading)
 
 	var objective_text: Label = Label.new()
@@ -281,15 +287,6 @@ func _show_mission() -> void:
 			if completed:
 				step_label.add_theme_color_override("font_color", Color(0.55, 0.82, 0.62, 1.0))
 			content_container.add_child(step_label)
-
-
-func _get_mission_objective_style() -> StyleBoxFlat:
-	var style: StyleBoxFlat = StyleBoxFlat.new()
-	style.bg_color = Color(0.13, 0.17, 0.22, 1.0)
-	style.border_color = Color(0.945, 0.753, 0.286, 0.8)
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(8)
-	return style
 
 
 func _draw_exterior_minimap(minimap: ColorRect) -> void:
@@ -443,6 +440,7 @@ func _add_party_member(member: BattlerData) -> void:
 		return
 
 	var member_panel: PanelContainer = PanelContainer.new()
+	member_panel.theme_type_variation = &"InnerPanel"
 	member_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	content_container.add_child(member_panel)
 
@@ -450,26 +448,29 @@ func _add_party_member(member: BattlerData) -> void:
 	member_layout.add_theme_constant_override("separation", 14)
 	member_panel.add_child(member_layout)
 
-	var member_portrait: TextureRect = TextureRect.new()
-	member_portrait.custom_minimum_size = Vector2(64.0, 64.0)
-	member_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	member_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	member_portrait.texture = member.portrait
-	member_portrait.visible = member.portrait != null
-	member_layout.add_child(member_portrait)
+	if member.portrait != null:
+		member_layout.add_child(UIStyle.make_portrait_frame(member.portrait, 64.0))
 
 	var member_details: VBoxContainer = VBoxContainer.new()
 	member_details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	member_details.add_theme_constant_override("separation", 4)
 	member_layout.add_child(member_details)
 
-	var type_name: String = ElementTypes.get_type_name(member.element_type)
+	var name_row: HBoxContainer = HBoxContainer.new()
+	name_row.add_theme_constant_override("separation", 10)
+	member_details.add_child(name_row)
+
 	var member_name: Label = Label.new()
-	member_name.text = "%s - Nivel %d (%s)" % [member.battler_name, member.level, type_name]
-	member_details.add_child(member_name)
+	member_name.text = "%s  ·  Nivel %d" % [member.battler_name, member.level]
+	member_name.add_theme_color_override("font_color", UIStyle.GOLD_LIGHT)
+	member_name.add_theme_font_size_override("font_size", 19)
+	name_row.add_child(member_name)
+	name_row.add_child(UIStyle.make_element_badge(member.element_type, 12))
 
 	var current_hp: int = member.get_current_hp()
 	var hp_value: Label = Label.new()
-	hp_value.text = "Vida %d/%d   Ataque %d   Defensa %d" % [
+	hp_value.theme_type_variation = &"SubtleLabel"
+	hp_value.text = "Vida %d/%d   ·   Ataque %d   ·   Defensa %d" % [
 		current_hp,
 		member.max_hp,
 		member.attack,
@@ -478,15 +479,15 @@ func _add_party_member(member: BattlerData) -> void:
 	member_details.add_child(hp_value)
 
 	var member_hp_bar: ProgressBar = ProgressBar.new()
-	member_hp_bar.custom_minimum_size = Vector2(0.0, 12.0)
-	member_hp_bar.max_value = float(maxi(1, member.max_hp))
-	member_hp_bar.value = float(current_hp)
+	member_hp_bar.custom_minimum_size = Vector2(0.0, 18.0)
 	member_hp_bar.show_percentage = false
 	member_details.add_child(member_hp_bar)
+	UIStyle.apply_hp_bar(member_hp_bar, current_hp, member.max_hp)
 
 	var exp_requirement: int = maxi(1, member.exp_to_next_level)
 	var current_exp: int = clampi(member.current_exp, 0, exp_requirement)
 	var member_exp_label: Label = Label.new()
+	member_exp_label.theme_type_variation = &"SubtleLabel"
 	member_exp_label.text = "EXP: %d / %d (Faltan %d)" % [
 		current_exp,
 		exp_requirement,
@@ -496,7 +497,8 @@ func _add_party_member(member: BattlerData) -> void:
 	member_details.add_child(member_exp_label)
 
 	var member_exp_bar: ProgressBar = ProgressBar.new()
-	member_exp_bar.custom_minimum_size = Vector2(0.0, 10.0)
+	member_exp_bar.theme_type_variation = &"ExpBar"
+	member_exp_bar.custom_minimum_size = Vector2(0.0, 14.0)
 	member_exp_bar.max_value = float(exp_requirement)
 	member_exp_bar.value = float(current_exp)
 	member_exp_bar.show_percentage = false
@@ -525,22 +527,29 @@ func _show_inventory() -> void:
 		if item == null:
 			continue
 
+		var item_panel: PanelContainer = PanelContainer.new()
+		item_panel.theme_type_variation = &"InnerPanel"
+		item_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		content_container.add_child(item_panel)
+
 		var item_row: HBoxContainer = HBoxContainer.new()
 		item_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		item_row.add_theme_constant_override("separation", 12)
-		content_container.add_child(item_row)
+		item_panel.add_child(item_row)
 
 		var item_details: VBoxContainer = VBoxContainer.new()
 		item_details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		item_row.add_child(item_details)
 
 		var item_name: Label = Label.new()
-		item_name.text = "%s x%d" % [item.item_name, item.quantity]
+		item_name.text = "%s  x%d" % [item.item_name, item.quantity]
+		item_name.add_theme_color_override("font_color", UIStyle.GOLD_LIGHT)
 		item_details.add_child(item_name)
 
 		var description: Label = Label.new()
 		description.text = item.description
 		description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		description.theme_type_variation = &"SubtleLabel"
 		description.add_theme_font_size_override("font_size", 14)
 		item_details.add_child(description)
 
@@ -702,10 +711,10 @@ func _get_zone_name() -> String:
 
 func _add_content_title(title: String) -> void:
 	var title_label: Label = Label.new()
-	title_label.text = title
-	title_label.add_theme_font_size_override("font_size", 24)
-	title_label.add_theme_color_override("font_color", Color(0.945, 0.753, 0.286, 1.0))
+	title_label.text = title.to_upper()
+	title_label.theme_type_variation = &"HeaderLabel"
 	content_container.add_child(title_label)
+	content_container.add_child(HSeparator.new())
 
 
 func _add_message(message: String) -> void:

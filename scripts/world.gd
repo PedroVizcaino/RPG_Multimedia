@@ -40,7 +40,7 @@ func _on_npc_interaction_requested(
 				FINAL_BOSS_NAME,
 				"Ya has demostrado tu fuerza, viajero. Los cinco guardianes y yo hemos sido derrotados.",
 				[],
-				portrait
+				FINAL_BOSS_DATA.portrait
 			)
 			return
 
@@ -51,7 +51,7 @@ func _on_npc_interaction_requested(
 			FINAL_BOSS_NAME,
 			"Has logrado vencer a todos los guardianes. Ahora me tendrás que vencer a mí.",
 			[],
-			portrait
+			FINAL_BOSS_DATA.portrait
 		)
 		return
 	else:

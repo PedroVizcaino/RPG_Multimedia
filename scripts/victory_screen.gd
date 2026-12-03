@@ -13,7 +13,7 @@ const CHEST_IDS: Array[String] = [
 	"northeast_chest_1",
 ]
 
-@onready var party_summary: VBoxContainer = %PartySummary
+@onready var party_summary: HBoxContainer = %PartySummary
 @onready var defeated_label: Label = %DefeatedLabel
 @onready var chests_label: Label = %ChestsLabel
 @onready var title_button: Button = %TitleButton
@@ -38,10 +38,15 @@ func _refresh_summary() -> void:
 		for member: BattlerData in _state.party:
 			if member == null:
 				continue
+			var member_card: VBoxContainer = VBoxContainer.new()
+			member_card.add_theme_constant_override("separation", 4)
+			party_summary.add_child(member_card)
+			if member.portrait != null:
+				member_card.add_child(UIStyle.make_portrait_frame(member.portrait, 64.0))
 			var member_label: Label = Label.new()
-			member_label.text = "%s — Nivel %d" % [member.battler_name, member.level]
+			member_label.text = "%s\nNivel %d" % [member.battler_name, member.level]
 			member_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			party_summary.add_child(member_label)
+			member_card.add_child(member_label)
 		defeated_label.text = "Guardianes derrotados: %d/%d" % [
 			mini(_state.get_defeated_enemies_count(), TOTAL_ENEMIES),
 			TOTAL_ENEMIES,

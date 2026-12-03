@@ -1,0 +1,128 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/controls_screen.gd" id="1_controls"]
+[ext_resource type="Texture2D" path="res://assets/ui/title_background.png" id="2_bg"]
+
+[node name="ControlsScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_controls")
+
+[node name="BackgroundArt" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_filter = 1
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0784314, 0.0980392, 0.14902, 0.6)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainPanel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(820, 0)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Center/MainPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 10
+
+[node name="Layout" type="VBoxContainer" parent="Center/MainPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Center/MainPanel/Margin/Layout"]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+theme_override_font_sizes/font_size = 32
+text = "CONTROLES"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Center/MainPanel/Margin/Layout"]
+layout_mode = 2
+theme_type_variation = &"SubtleLabel"
+text = "Antes de partir, repasa cómo se juega."
+horizontal_alignment = 1
+
+[node name="TopSeparator" type="HSeparator" parent="Center/MainPanel/Margin/Layout"]
+layout_mode = 2
+
+[node name="CardsContainer" type="VBoxContainer" parent="Center/MainPanel/Margin/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TipSeparator" type="HSeparator" parent="Center/MainPanel/Margin/Layout"]
+layout_mode = 2
+
+[node name="TipPanel" type="PanelContainer" parent="Center/MainPanel/Margin/Layout"]
+layout_mode = 2
+theme_type_variation = &"InnerPanel"
+
+[node name="TipLayout" type="VBoxContainer" parent="Center/MainPanel/Margin/Layout/TipPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TipTitle" type="Label" parent="Center/MainPanel/Margin/Layout/TipPanel/TipLayout"]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+theme_override_font_sizes/font_size = 19
+text = "CONSEJO RÁPIDO"
+
+[node name="GoalLabel" type="Label" parent="Center/MainPanel/Margin/Layout/TipPanel/TipLayout"]
+layout_mode = 2
+text = "Objetivo: «La Paz de los Cinco Elementos». Derrota a los cinco guardianes repartidos por el valle y vuelve con el Guía del Valle."
+autowrap_mode = 3
+
+[node name="AdvantageCaption" type="Label" parent="Center/MainPanel/Margin/Layout/TipPanel/TipLayout"]
+layout_mode = 2
+theme_type_variation = &"SubtleLabel"
+text = "Ventajas elementales (el ataque hace el doble de daño):"
+
+[node name="AdvantageRows" type="HBoxContainer" parent="Center/MainPanel/Margin/Layout/TipPanel/TipLayout"]
+layout_mode = 2
+theme_override_constants/separation = 36
+
+[node name="AdvantageRow" type="HBoxContainer" parent="Center/MainPanel/Margin/Layout/TipPanel/TipLayout/AdvantageRows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ElectricRow" type="HBoxContainer" parent="Center/MainPanel/Margin/Layout/TipPanel/TipLayout/AdvantageRows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="StartButton" type="Button" parent="Center/MainPanel/Margin/Layout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"AccentButton"
+text = "Comenzar Aventura  [Enter]"

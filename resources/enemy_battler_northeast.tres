@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="BattlerData" load_steps=7 format=3]
+[gd_resource type="Resource" script_class="BattlerData" load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/battler_data.gd" id="1_battler"]
 [ext_resource type="Script" path="res://scripts/attack_data.gd" id="2_attack"]
@@ -6,6 +6,7 @@
 [ext_resource type="Resource" path="res://resources/attack_agua.tres" id="4_agua"]
 [ext_resource type="Resource" path="res://resources/attack_electrico.tres" id="5_electrico"]
 [ext_resource type="Texture2D" path="res://assets/Characters_free/RPGMAKERMV/Characters_MV.png" id="6_guardian"]
+[ext_resource type="Texture2D" path="res://assets/portraits/portrait_coloso_elemental.png" id="90_face"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_guardian"]
 atlas = ExtResource("6_guardian")
@@ -15,8 +16,7 @@ region = Rect2(384, 0, 48, 96)
 script = ExtResource("1_battler")
 battler_name = "Coloso Elemental"
 is_boss = true
-portrait = SubResource("AtlasTexture_guardian")
-portrait_modulate = Color(1, 0.92, 0.82, 1)
+portrait = ExtResource("90_face")
 overworld_texture = SubResource("AtlasTexture_guardian")
 overworld_scale = Vector2(1.2, 1.2)
 overworld_modulate = Color(1, 0.92, 0.82, 1)

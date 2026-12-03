@@ -12,6 +12,7 @@ const LOOPING_TRACKS: Array[StringName] = [
 ]
 const SCENE_TRACKS: Dictionary = {
 	"res://scenes/title_screen.tscn": &"title",
+	"res://scenes/controls_screen.tscn": &"title",
 	"res://scenes/world.tscn": &"village",
 	"res://scenes/north_zone.tscn": &"wilds",
 	"res://scenes/east_zone.tscn": &"wilds",

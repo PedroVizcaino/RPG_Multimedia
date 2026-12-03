@@ -1,7 +1,8 @@
-[gd_scene format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/battle_scene.gd" id="1_battle"]
 [ext_resource type="Resource" path="res://resources/enemy_battler.tres" id="3_enemy"]
+[ext_resource type="Texture2D" path="res://assets/ui/title_background.png" id="4_bg"]
 
 [node name="BattleScene" type="CanvasLayer"]
 layer = 20
@@ -16,6 +17,18 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="BackgroundArt" type="TextureRect" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_filter = 1
+texture = ExtResource("4_bg")
+expand_mode = 1
+stretch_mode = 6
+
 [node name="Background" type="ColorRect" parent="RootControl"]
 layout_mode = 1
 anchors_preset = 15
@@ -23,25 +36,25 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.11, 0.13, 0.18, 1)
+color = Color(0.0784314, 0.0980392, 0.14902, 0.82)
 
 [node name="MainLayout" type="VBoxContainer" parent="RootControl"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 32.0
-offset_top = 24.0
-offset_right = -32.0
-offset_bottom = -24.0
+offset_left = 28.0
+offset_top = 20.0
+offset_right = -28.0
+offset_bottom = -20.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 18
+theme_override_constants/separation = 14
 
 [node name="ArenaRow" type="HBoxContainer" parent="RootControl/MainLayout"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 32
+theme_override_constants/separation = 24
 
 [node name="PlayerPanel" type="PanelContainer" parent="RootControl/MainLayout/ArenaRow"]
 layout_mode = 2
@@ -49,17 +62,20 @@ size_flags_horizontal = 3
 
 [node name="VBox" type="VBoxContainer" parent="RootControl/MainLayout/ArenaRow/PlayerPanel"]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 6
 
 [node name="TeamLabel" type="Label" parent="RootControl/MainLayout/ArenaRow/PlayerPanel/VBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "Equipo"
+theme_type_variation = &"HeaderLabel"
+text = "EQUIPO"
+
+[node name="TeamSeparator" type="HSeparator" parent="RootControl/MainLayout/ArenaRow/PlayerPanel/VBox"]
+layout_mode = 2
 
 [node name="PartyStatusContainer" type="VBoxContainer" parent="RootControl/MainLayout/ArenaRow/PlayerPanel/VBox"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 10
+theme_override_constants/separation = 8
 
 [node name="EnemyPanel" type="PanelContainer" parent="RootControl/MainLayout/ArenaRow"]
 layout_mode = 2
@@ -67,73 +83,112 @@ size_flags_horizontal = 3
 
 [node name="VBox" type="VBoxContainer" parent="RootControl/MainLayout/ArenaRow/EnemyPanel"]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 6
 
-[node name="EnemyNameLabel" type="Label" parent="RootControl/MainLayout/ArenaRow/EnemyPanel/VBox"]
+[node name="EnemyHeader" type="HBoxContainer" parent="RootControl/MainLayout/ArenaRow/EnemyPanel/VBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "Guardián del Bosque [Planta]"
+theme_override_constants/separation = 12
 
-[node name="EnemyHpBar" type="ProgressBar" parent="RootControl/MainLayout/ArenaRow/EnemyPanel/VBox"]
-custom_minimum_size = Vector2(0, 26)
+[node name="EnemyNameLabel" type="Label" parent="RootControl/MainLayout/ArenaRow/EnemyPanel/VBox/EnemyHeader"]
 layout_mode = 2
-value = 85.0
-show_percentage = false
+size_flags_horizontal = 3
+theme_type_variation = &"HeaderLabel"
+text = "Guardián del Bosque"
+text_overrun_behavior = 3
 
-[node name="EnemyHpLabel" type="Label" parent="RootControl/MainLayout/ArenaRow/EnemyPanel/VBox"]
+[node name="EnemyBadgeSlot" type="HBoxContainer" parent="RootControl/MainLayout/ArenaRow/EnemyPanel/VBox/EnemyHeader"]
 layout_mode = 2
-text = "HP: 85 / 85"
+alignment = 2
 
-[node name="EnemyPortrait" type="TextureRect" parent="RootControl/MainLayout/ArenaRow/EnemyPanel/VBox"]
-visible = false
-custom_minimum_size = Vector2(110, 110)
+[node name="EnemySeparator" type="HSeparator" parent="RootControl/MainLayout/ArenaRow/EnemyPanel/VBox"]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 6
+
+[node name="EnemyBody" type="HBoxContainer" parent="RootControl/MainLayout/ArenaRow/EnemyPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="EnemyPortraitFrame" type="PanelContainer" parent="RootControl/MainLayout/ArenaRow/EnemyPanel/VBox/EnemyBody"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"PortraitFrame"
+
+[node name="EnemyPortrait" type="TextureRect" parent="RootControl/MainLayout/ArenaRow/EnemyPanel/VBox/EnemyBody/EnemyPortraitFrame"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
 texture_filter = 1
 expand_mode = 1
 stretch_mode = 5
 
-[node name="EnemyVisual" type="ColorRect" parent="RootControl/MainLayout/ArenaRow/EnemyPanel/VBox"]
-custom_minimum_size = Vector2(110, 110)
+[node name="EnemyVisual" type="ColorRect" parent="RootControl/MainLayout/ArenaRow/EnemyPanel/VBox/EnemyBody/EnemyPortraitFrame"]
+visible = false
+custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 6
 color = Color(0.3, 0.8, 0.35, 1)
 
-[node name="LogPanel" type="PanelContainer" parent="RootControl/MainLayout"]
-custom_minimum_size = Vector2(0, 90)
+[node name="EnemyStats" type="VBoxContainer" parent="RootControl/MainLayout/ArenaRow/EnemyPanel/VBox/EnemyBody"]
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+
+[node name="EnemyHpCaption" type="Label" parent="RootControl/MainLayout/ArenaRow/EnemyPanel/VBox/EnemyBody/EnemyStats"]
+layout_mode = 2
+theme_type_variation = &"SubtleLabel"
+text = "VIDA"
+
+[node name="EnemyHpBar" type="ProgressBar" parent="RootControl/MainLayout/ArenaRow/EnemyPanel/VBox/EnemyBody/EnemyStats"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+value = 85.0
+show_percentage = false
+
+[node name="EnemyHpLabel" type="Label" parent="RootControl/MainLayout/ArenaRow/EnemyPanel/VBox/EnemyBody/EnemyStats"]
+layout_mode = 2
+text = "HP: 85 / 85"
+
+[node name="LogPanel" type="PanelContainer" parent="RootControl/MainLayout"]
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+theme_type_variation = &"InnerPanel"
 
 [node name="MarginContainer" type="MarginContainer" parent="RootControl/MainLayout/LogPanel"]
 layout_mode = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 12
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 12
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 2
 
 [node name="BattleLogLabel" type="Label" parent="RootControl/MainLayout/LogPanel/MarginContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "¡Comienza el combate!"
+vertical_alignment = 1
 autowrap_mode = 3
 
 [node name="BottomBar" type="VBoxContainer" parent="RootControl/MainLayout"]
-custom_minimum_size = Vector2(0, 130)
+custom_minimum_size = Vector2(0, 124)
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 8
 
 [node name="AttacksContainer" type="GridContainer" parent="RootControl/MainLayout/BottomBar"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/h_separation = 12
+theme_override_constants/h_separation = 14
 theme_override_constants/v_separation = 12
 columns = 2
 
+[node name="ControlsHint" type="Label" parent="RootControl/MainLayout/BottomBar"]
+layout_mode = 2
+theme_type_variation = &"SubtleLabel"
+text = "W/A/S/D o flechas: elegir ataque   ·   Enter / Espacio: confirmar"
+horizontal_alignment = 1
+
 [node name="ReturnButton" type="Button" parent="RootControl/MainLayout/BottomBar"]
 visible = false
-custom_minimum_size = Vector2(220, 48)
+custom_minimum_size = Vector2(260, 52)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
+theme_type_variation = &"AccentButton"
 text = "Volver al mapa"
